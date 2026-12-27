@@ -1,0 +1,5 @@
+{
+  "description": "Shows the start logo when a review begins",
+  "hooks": {},
+  "modules": ["./register.tsx"]
+}

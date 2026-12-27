@@ -1,0 +1,28 @@
+{
+  "name": "hj-reviews",
+  "version": "10.5.0",
+  "description": "Read-only code review that finds real bugs and proves them with lines of source. hj-review: up to 5 reviewers. hj-review-ultra: up to 20, for large codebases.",
+  "author": {
+    "name": "Hyunjin-Cho"
+  },
+  "homepage": "https://github.com/Hyunjin-Cho/hj-reviews",
+  "repository": "https://github.com/Hyunjin-Cho/hj-reviews",
+  "license": "MIT",
+  "keywords": [
+    "code-review",
+    "bugs",
+    "security",
+    "report"
+  ],
+  "skills": "./skills/",
+  "hooks": "./hooks/codex.json",
+  "interface": {
+    "displayName": "HJ Reviews",
+    "shortDescription": "Find real bugs and prove them with lines of source",
+    "developerName": "Hyunjin-Cho",
+    "category": "Developer Tools",
+    "websiteURL": "https://github.com/Hyunjin-Cho/hj-reviews",
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "en": {
+    "title": "Cancelling a save erases the text that was already saved",
+    "condition": "Save a text, then start a second save and cancel it.",
+    "impact": "The document is empty afterwards. The text that was saved before is gone.",
+    "recommendation": "First check whether the save was cancelled (`cancelled`), then change the text.",
+    "why": "Line 5 empties the document. Line 7 returns on cancel without putting the old text back.",
+    "against": "The early return looks like protection, but it comes after the text was cleared.",
+    "expected": "Cancelling a save keeps the previous text",
+    "result": "The text is cleared before the program looks at `cancelled`.",
+    "settled": "a save that goes through leaves the document empty",
+    "because": "The new text is put in when the save is not cancelled.",
+    "summary": "Do not use this yet: one cancelled save is enough to lose the text. Move the check for `cancelled` to the top of `save`.",
+    "limitation": "The example keeps its document in memory. Nothing was written to a real file."
+  },
+  "ko": {
+    "title": "저장을 취소하면 이미 저장한 글이 사라집니다",
+    "condition": "글을 저장한 뒤 두 번째 저장을 시작했다가 취소할 때입니다.",
+    "impact": "문서가 빈 채로 남습니다. 앞서 저장한 글은 되돌릴 수 없습니다.",
+    "recommendation": "취소했는지(`cancelled`)를 먼저 확인하고, 그다음에 글을 바꿉니다.",
+    "why": "5번 줄에서 글을 먼저 지웁니다. 취소하면 7번 줄에서 바로 끝나기 때문에 지운 글이 돌아오지 않습니다.",
+    "against": "중간에 끝내는 부분이 막아 줄 것처럼 보이지만, 글을 지운 다음에 있습니다.",
+    "expected": "저장을 취소하면 이전 글이 남습니다",
+    "result": "`cancelled`를 확인하기 전에 글을 먼저 지웁니다.",
+    "settled": "저장을 끝까지 마쳐도 문서가 비어 있을 수 있다",
+    "because": "취소하지 않으면 새 글을 넣습니다.",
+    "summary": "아직 쓰면 안 됩니다. 저장을 한 번만 취소해도 글이 사라집니다. `cancelled` 확인을 `save` 맨 앞으로 옮기면 됩니다.",
+    "limitation": "예제는 문서를 메모리에만 둡니다. 실제 파일에는 쓰지 않았습니다."
+  },
+  "ja": {
+    "title": "保存をキャンセルすると、保存済みの文章が消えます",
+    "condition": "文章を保存したあと、2回目の保存を始めてキャンセルしたときです。",
+    "impact": "文書が空のまま残ります。前に保存した文章は戻りません。",
+    "recommendation": "キャンセルされたか（`cancelled`）を先に確認し、そのあとで文章を書き換えます。",
+    "why": "5行目で文書を空にします。キャンセルすると7行目で終わり、元の文章は戻されません。",
+    "against": "途中で終わる処理が守ってくれそうに見えますが、文章を消したあとにあります。",
+    "expected": "保存をキャンセルしても前の文章は残ります",
+    "result": "`cancelled` を確認する前に文章を消しています。",
+    "settled": "保存が最後まで終わっても文書が空になる",
+    "because": "キャンセルしなければ新しい文章が入ります。",
+    "summary": "まだ使わないでください。保存を一度キャンセルするだけで文章が消えます。`cancelled` の確認を `save` の先頭に移せば直ります。",
+    "limitation": "この例は文書をメモリーに置くだけです。実際のファイルには書いていません。"
+  },
+  "zh-Hans": {
+    "title": "取消保存会清空已经保存的文字",
+    "condition": "保存一次文字后，再次保存并取消时。",
+    "impact": "文档变成空白，之前保存的文字找不回来。",
+    "recommendation": "先判断是否已取消（`cancelled`），再修改文字。",
+    "why": "第 5 行清空文档。取消时程序在第 7 行直接返回，没有恢复原来的文字。",
+    "against": "提前返回看起来能起保护作用，但它在清空文字之后才执行。",
+    "expected": "取消保存后，原来的文字应当保留",
+    "result": "在判断 `cancelled` 之前就清空了文字。",
+    "settled": "正常保存后文档也可能是空的",
+    "because": "没有取消时会写入新的文字。",
+    "summary": "现在还不能使用：只要取消一次保存，文字就会丢失。把对 `cancelled` 的判断移到 `save` 的最前面即可。",
+    "limitation": "这个例子只把文档放在内存里，没有写入真实文件。"
+  },
+  "zh-Hant": {
+    "title": "取消儲存會清空已經儲存的文字",
+    "condition": "儲存一次文字後，再次儲存並取消時。",
+    "impact": "文件變成空白，先前儲存的文字救不回來。",
+    "recommendation": "先判斷是否已取消（`cancelled`），再修改文字。",
+    "why": "第 5 行清空文件。取消時程式在第 7 行直接返回，沒有還原原本的文字。",
+    "against": "提前返回看起來有保護作用，但它在清空文字之後才執行。",
+    "expected": "取消儲存後，原本的文字應該保留",
+    "result": "在判斷 `cancelled` 之前就清空了文字。",
+    "settled": "正常儲存後文件也可能是空的",
+    "because": "沒有取消時會寫入新的文字。",
+    "summary": "現在還不能使用：只要取消一次儲存，文字就會遺失。把 `cancelled` 的判斷移到 `save` 的最前面即可。",
+    "limitation": "這個例子只把文件放在記憶體裡，沒有寫入真正的檔案。"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "description": "Shows the start logo when a review begins",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${PLUGIN_ROOT}/hooks/codex_logo.py\"",
+            "timeout": 5,
+            "statusMessage": "HJ REVIEW start logo"
+          }
+        ]
+      }
+    ]
+  }
+}
