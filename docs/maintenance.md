@@ -46,7 +46,7 @@ Backups go to `~/.hj-reviews/backups`. When something fails, the old state is re
 - The skills never start by themselves. Claude Code follows `disable-model-invocation`, Codex follows `allow_implicit_invocation: false`.
 - Keep one copy per tool. Codex also reads its older folder `~/.codex/skills` and shows a skill twice when it is in both. Remove the old copy there.
 - **Claude Code** runs the three tools without asking, and reads and writes `~/Documents/Code-Reviews`. The rules in `allowed-tools` compare the letters of a command, so quotes, `python3 -B` or a pipe ask again. With another output folder (`HJ_REVIEW_OUTPUT_DIR`) writing there asks too.
-- **Codex** works with 3 agents at once unless `agents.max_concurrent_threads_per_session` is set (measured 2026-12-23, codex-cli 0.179.0). `lead.py` then works in rounds. `codex exec --ephemeral` cannot start agents. In a sandbox pass a folder it may write to with `--output-dir`.
+- **Codex** works with 3 agents at once unless `agents.max_concurrent_threads_per_session` is set (measured 2026-12-23, codex-cli 0.179.0). `lead.py` then works in rounds. In default mode its question tool `request_user_input_async` returns at once and shows the choices only after Shift+Left (seen 2026-12-27, codex-cli 0.180.0). So the lead writes the choices as a message and ends its turn. `codex exec --ephemeral` cannot start agents. In a sandbox pass a folder it may write to with `--output-dir`.
 - **Antigravity** runs commands in a sandbox that sees only the project. The first run of a tool outside of it is checked or asked each time. With these rules in `~/.gemini/antigravity-cli/settings.json` nothing asked in the trial. Write your home folder in full, and repeat the last two lines for `hj-review-ultra`:
 
   ~~~json

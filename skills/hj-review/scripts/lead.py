@@ -233,12 +233,12 @@ def look(args):
             return f"{n}: {one['lines']:,} lines, {readers}, top score {one['top_score']}, {one['folders']}"
         out['more_than_one_review'] = {'reviews_for_all_of_it': parts['count'], 'all_together': f"{parts['workers']} delegated assignments, {millions(parts['tokens'])} before optional scouting and extra views",
                                        'in_this_order': [row(n, one) for n, one in enumerate(parts['list'], 1)], 'options_are_for': 'the first one'}
-    out['start'] = command('lead.py', 'start', *again, *focus, *(['--map', args.map] if args.map else ['--no-scout'] if args.no_scout else [])) + ' --reviewers <number or alone> --approval "<their words>"' \
+    out['start'] = command('lead.py', 'start', *again, *focus, *(['--map', args.map] if args.map else ['--no-scout'] if args.no_scout else [])) + ' --reviewers <number or alone> --approval "<their own words>"' \
         + ('' if plan else ' --about "<what this project is, in one or two sentences>"')
     print(json.dumps(out, ensure_ascii=False, indent=1))
     more = [section('lead', name, **words) + ' ' for name, words in (('look less', {}), ('look parts', {'count': parts and parts['count'], 'lines': f"{now['loc']:,}"}))
             if {'look less': 'probably_not_the_product', 'look parts': 'more_than_one_review'}[name] in out]
-    print('\n' + section('lead', 'look map' if plan else 'look', more=''.join(more) + earlier))
+    print('\n' + section('lead', 'look map' if plan else 'look', more=''.join(more) + earlier, ask=section('lead', 'ask')))
 
 
 def start(args):

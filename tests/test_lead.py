@@ -82,6 +82,8 @@ class LookTests(LeadCase):
         self.assertIn('README.md', seen['read_first'])
         self.assertIn(f"lead.py start {self.root.as_posix()} --model some-model-5.6 --language ko --output-dir {self.out.as_posix()} --reviewers", seen['start'])
         self.assertIn('question tool', out)
+        self.assertIn('request_user_input_async', out)  # 2026-12-27: Codex went on alone, because this tool does not wait
+        self.assertIn('not even a review of your own', out)
         self.assertIn({'reviewers': 'alone', 'what': 'no agents: you read all 2,120 lines yourself', 'cost': '200k-380k tokens'}, seen['options'])
 
     def test_look_offers_to_leave_out_what_only_the_developers_run(self):

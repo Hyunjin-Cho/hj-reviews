@@ -242,6 +242,7 @@ class ScoutTests(ScoutCase):
         self.assertEqual((len(seen['team_if_recommended']), seen['team_if_recommended'][-1]), (3, 'w3: another angle: Pay, then save · 5,012 lines'))
         self.assertIn(f'--map {self.folder.as_posix()} --reviewers', seen['start'])
         self.assertNotIn('--about', seen['start'])  # the scout has said it
+        self.assertIn('not even a review of your own', said)
         self.assertIn('who would look at what', said)
         self.assertIn('about other code', self.lead('look', self.root, '--model', 'm', '--language', 'en', '--read-all', '--only', 'tests', '--map', self.folder, code=2))
 
