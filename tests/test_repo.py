@@ -199,8 +199,8 @@ class PublicReleaseTests(unittest.TestCase):
         for path in ROOT.glob('README*.md'):
             text = path.read_text(encoding='utf-8')
             for label in ('한국어', 'English', '日本語', '简体中文', '繁體中文'):
-                self.assertIn(label, text[:350])
-            for target in re.findall(r'\]\(([^\s)]+)\)', text):
+                self.assertIn(label, text.partition('<details>')[0])
+            for target in re.findall(r'(?:\]\(|src=")([^\s)"]+)', text):
                 if '://' in target:
                     continue
                 name, _, anchor = target.partition('#')
