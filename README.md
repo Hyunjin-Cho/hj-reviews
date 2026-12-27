@@ -1,5 +1,10 @@
 # hj-reviews
 
+<p align="center">
+  <img src="assets/hj-review.gif" width="49%" alt="hj-review starts: the beam of a pixel lighthouse moves over the sea at sunset and stops at a red mark">
+  <img src="assets/hj-review-ultra.gif" width="49%" alt="hj-review-ultra starts: the same lighthouse under a green sky">
+</p>
+
 [한국어](#korean) · [English](#english) · [日本語](#japanese) · [简体中文](#simplified-chinese) · [繁體中文](#traditional-chinese)
 
 **버그를 찾아 근거와 고치는 법까지 보고서로 정리하는 AI 코드 리뷰 스킬** · Code review skills for Claude Code, Codex and Antigravity
