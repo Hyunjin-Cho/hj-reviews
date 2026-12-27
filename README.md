@@ -1,8 +1,7 @@
 # hj-reviews
 
 <p align="center">
-  <img src="assets/hj-review.gif" width="49%" alt="hj-review starts: the beam of a pixel lighthouse moves over the sea at sunset and stops at a red mark">
-  <img src="assets/hj-review-ultra.gif" width="49%" alt="hj-review-ultra starts: the same lighthouse under a green sky">
+  <img src="assets/hj-reviews.gif" width="100%" alt="The start of hj-review and of hj-review-ultra: the beam of a pixel lighthouse moves over the sea and stops at a red mark, once at sunset and once under a green sky">
 </p>
 
 [한국어](#korean) · [English](#english) · [日本語](#japanese) · [简体中文](#simplified-chinese) · [繁體中文](#traditional-chinese)
