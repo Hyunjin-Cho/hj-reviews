@@ -74,7 +74,7 @@ Backups go to `~/.hj-reviews/backups`. When something fails, the old state is re
 - After a change in `logo.ts` run `node tools/draw_codex_logo.mjs --write`. GitHub compares the two.
 - **Antigravity** (docs of 2026-12-27) has no place for it: what a hook sends goes to the AI, and the status line belongs to the user.
 - It has tests of its own: `claude plugin test .`. GitHub runs them, too.
-- `assets/hj-review.gif` and `assets/hj-review-ultra.gif` at the top of the README show the logo in Claude Code (recorded 2026-12-27). The line with the version is cut off, so they stay right until the drawing changes.
+- `assets/hj-reviews.gif` at the top of the README shows both logos as Claude Code draws them (2026-12-27): `scene()` of `logo.ts` every 80 milliseconds, in one file so that they move together. It has no version, so it stays right until the drawing changes.
 - `assets/icon.png` is the same lighthouse, 24 pixels at 42 times their size. The Claude directory takes it once, at the first submission.
 
 ## After a change
