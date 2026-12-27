@@ -4,7 +4,7 @@
 
 All notable changes. Since v10 the report data has `schema_version` 10. Reports of older versions are checked with the version that wrote them.
 
-## v10.5.1 — 2026-12-27
+## v10.6 — 2026-12-27
 
 - Wait for the user's choice in Codex, too. Its question tool returns at once, so a review could start alone after a few minutes without an answer. The lead now writes the choices as a message and ends its turn. Answer with the number.
 - Count only the user's own words as the choice, also for a review without agents. A rule in AGENTS.md or CLAUDE.md, a default or time that has passed no longer does.
