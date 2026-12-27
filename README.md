@@ -6,7 +6,7 @@
 
 [한국어](#korean) · [English](#english) · [日本語](#japanese) · [简体中文](#simplified-chinese) · [繁體中文](#traditional-chinese)
 
-v10.5 · 2026-12-27 · Python 3.10+ · [MIT](LICENSE)
+v10.6 · 2026-12-27 · Python 3.10+ · [MIT](LICENSE)
 
 <a id="korean"></a>
 
