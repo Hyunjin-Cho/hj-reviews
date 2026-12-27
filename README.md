@@ -76,14 +76,14 @@ python3 -B tools/demo.py --language ko
 
 다섯 가지 방법 중 편한 것 하나를 고르세요.
 
-**Claude Code 플러그인**: Claude Code 입력창에 한 줄씩 넣습니다. 첫 줄은 이 저장소를 플러그인 목록에 등록하고, 둘째 줄은 스킬을 설치합니다. 리뷰를 시작하면 움직이는 등대 로고가 뜹니다.
+**Claude Code 플러그인**: Claude Code 입력창에 한 줄씩 넣습니다. 첫 줄은 이 저장소를 플러그인 목록에 등록하고, 둘째 줄은 스킬을 설치합니다. <!-- logo -->리뷰를 시작하면 움직이는 등대 로고가 뜹니다.<!-- /logo -->
 
 ```text
 /plugin marketplace add Hyunjin-Cho/hj-reviews
 /plugin install hj-reviews@hj-reviews
 ```
 
-**Codex 플러그인**: 터미널에서 한 줄씩 실행합니다. 다음에 Codex를 켜면 훅을 허용할지 묻습니다. 리뷰를 시작할 때 등대 로고를 보여주는 훅이니 **Trust all and continue**를 고르세요.
+**Codex 플러그인**: 터미널에서 한 줄씩 실행합니다. <!-- logo -->다음에 Codex를 켜면 훅을 허용할지 묻습니다. 리뷰를 시작할 때 등대 로고를 보여주는 훅이니 **Trust all and continue**를 고르세요.<!-- /logo -->
 
 ```sh
 codex plugin marketplace add Hyunjin-Cho/hj-reviews
@@ -249,14 +249,14 @@ You see a recommended headcount and choose for yourself. With a feature map, exp
 
 Pick whichever of the five suits you.
 
-**Claude Code plugin**: enter these in Claude Code, one line at a time. The first line adds this repository to your plugin list, the second installs the skills. A moving lighthouse logo appears when a review starts.
+**Claude Code plugin**: enter these in Claude Code, one line at a time. The first line adds this repository to your plugin list, the second installs the skills. <!-- logo -->A moving lighthouse logo appears when a review starts.<!-- /logo -->
 
 ```text
 /plugin marketplace add Hyunjin-Cho/hj-reviews
 /plugin install hj-reviews@hj-reviews
 ```
 
-**Codex plugin**: run these in a terminal, one line at a time. The next time Codex starts, it asks whether to trust a hook. The hook shows the lighthouse logo when a review starts, so choose **Trust all and continue**.
+**Codex plugin**: run these in a terminal, one line at a time. <!-- logo -->The next time Codex starts, it asks whether to trust a hook. The hook shows the lighthouse logo when a review starts, so choose **Trust all and continue**.<!-- /logo -->
 
 ```sh
 codex plugin marketplace add Hyunjin-Cho/hj-reviews
@@ -422,14 +422,14 @@ python3 -B tools/demo.py --language ja
 
 5つの方法から、使いやすいものを1つ選んでください。
 
-**Claude Code プラグイン**: Claude Code の入力欄に1行ずつ入力します。1行目でこのリポジトリをプラグインの一覧に登録し、2行目でスキルをインストールします。レビューを始めると、動く灯台のロゴが表示されます。
+**Claude Code プラグイン**: Claude Code の入力欄に1行ずつ入力します。1行目でこのリポジトリをプラグインの一覧に登録し、2行目でスキルをインストールします。<!-- logo -->レビューを始めると、動く灯台のロゴが表示されます。<!-- /logo -->
 
 ```text
 /plugin marketplace add Hyunjin-Cho/hj-reviews
 /plugin install hj-reviews@hj-reviews
 ```
 
-**Codex プラグイン**: ターミナルで1行ずつ実行します。次に Codex を起動すると、フックを許可するか確認されます。レビューの開始時に灯台のロゴを表示するフックなので、**Trust all and continue** を選んでください。
+**Codex プラグイン**: ターミナルで1行ずつ実行します。<!-- logo -->次に Codex を起動すると、フックを許可するか確認されます。レビューの開始時に灯台のロゴを表示するフックなので、**Trust all and continue** を選んでください。<!-- /logo -->
 
 ```sh
 codex plugin marketplace add Hyunjin-Cho/hj-reviews
@@ -595,14 +595,14 @@ python3 -B tools/demo.py --language zh-Hans
 
 五种方法里选一种方便的即可。
 
-**Claude Code 插件**：在 Claude Code 的输入框里逐行输入。第一行把这个仓库登记到插件列表，第二行安装技能。审查开始时会出现会动的灯塔标志。
+**Claude Code 插件**：在 Claude Code 的输入框里逐行输入。第一行把这个仓库登记到插件列表，第二行安装技能。<!-- logo -->审查开始时会出现会动的灯塔标志。<!-- /logo -->
 
 ```text
 /plugin marketplace add Hyunjin-Cho/hj-reviews
 /plugin install hj-reviews@hj-reviews
 ```
 
-**Codex 插件**：在终端逐行运行。下次启动 Codex 时，会询问是否信任一个钩子。它用来在审查开始时显示灯塔标志，选择 **Trust all and continue** 即可。
+**Codex 插件**：在终端逐行运行。<!-- logo -->下次启动 Codex 时，会询问是否信任一个钩子。它用来在审查开始时显示灯塔标志，选择 **Trust all and continue** 即可。<!-- /logo -->
 
 ```sh
 codex plugin marketplace add Hyunjin-Cho/hj-reviews
@@ -768,14 +768,14 @@ python3 -B tools/demo.py --language zh-Hant
 
 五種方法裡選一種方便的即可。
 
-**Claude Code 外掛**：在 Claude Code 的輸入框裡逐行輸入。第一行把這個儲存庫登記到外掛清單，第二行安裝技能。審查開始時會出現會動的燈塔標誌。
+**Claude Code 外掛**：在 Claude Code 的輸入框裡逐行輸入。第一行把這個儲存庫登記到外掛清單，第二行安裝技能。<!-- logo -->審查開始時會出現會動的燈塔標誌。<!-- /logo -->
 
 ```text
 /plugin marketplace add Hyunjin-Cho/hj-reviews
 /plugin install hj-reviews@hj-reviews
 ```
 
-**Codex 外掛**：在終端機逐行執行。下次啟動 Codex 時，會詢問是否信任一個掛鉤。它用來在審查開始時顯示燈塔標誌，選擇 **Trust all and continue** 即可。
+**Codex 外掛**：在終端機逐行執行。<!-- logo -->下次啟動 Codex 時，會詢問是否信任一個掛鉤。它用來在審查開始時顯示燈塔標誌，選擇 **Trust all and continue** 即可。<!-- /logo -->
 
 ```sh
 codex plugin marketplace add Hyunjin-Cho/hj-reviews
