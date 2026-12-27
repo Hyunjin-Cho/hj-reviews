@@ -152,7 +152,8 @@ class PublicReleaseTests(unittest.TestCase):
             for name in [other.get('logo'), other.get('hooks'), *(value for key, value in other.get('interface', {}).items() if key in ('logo', 'composerIcon'))]:
                 self.assertTrue(name is None or (ROOT / name).is_file(), name)
         version = plugin['version']
-        display_version = 'v' + version.rsplit('.', 1)[0]
+        self.assertRegex(version, r'^\d+\.\d+$')  # 2026-12-27: two numbers, the same everywhere
+        display_version = 'v' + version
         releases = (ROOT / 'CHANGELOG.md').read_text(encoding='utf-8').splitlines()
         latest = next(line for line in releases if line.startswith('## v'))
         self.assertTrue(latest.startswith(f'## v{version} — '), latest)

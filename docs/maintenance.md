@@ -85,6 +85,7 @@ python3 tools/check.py                 # all tests, and whether the two skills s
 ~~~
 
 - Edit shared files only in `skills/hj-review`.
+- A version has two numbers, such as 10.6, and is written the same everywhere (decided 2026-12-27). Claude Code and Codex update from 10.5.1 to 10.6 (tried the same day).
 - A new tool that the AI calls has to be added to `allowed-tools` in both `SKILL.md` files.
 - Change the numbers in `sizing.py` only together with a measurement, and write it into `method.md`.
 - After a change to an instruction, let a real session run a small review and read its log. The tests cannot see whether an AI understands a sentence. [How to measure the effect](evaluation.md)
