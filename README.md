@@ -7,8 +7,6 @@
 
 [한국어](#korean) · [English](#english) · [日本語](#japanese) · [简体中文](#simplified-chinese) · [繁體中文](#traditional-chinese)
 
-**버그를 찾아 근거와 고치는 법까지 보고서로 정리하는 AI 코드 리뷰 스킬** · Code review skills for Claude Code, Codex and Antigravity
-
 v10.5 · 2026-12-27 · Python 3.10+ · [MIT](LICENSE)
 
 <a id="korean"></a>
