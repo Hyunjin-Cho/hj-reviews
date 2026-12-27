@@ -76,18 +76,6 @@ Backups go to `~/.hj-reviews/backups`. When something fails, the old state is re
 - It has tests of its own: `claude plugin test .`. GitHub runs them, too.
 - `assets/icon.png` is the same lighthouse, 24 pixels at 42 times their size. The Claude directory takes it once, at the first submission.
 
-## The plugin directory of Anthropic
-
-The listing follows the branch `directory`, not `main` (decided 2026-12-27). A plugin with a mod is accepted only from Verified organizations, and the start logo is a mod. [tools/directory_branch.py](../tools/directory_branch.py) makes the branch from `main`: the two skills, the README without the sentences between `<!-- logo -->` marks, the license and the icon.
-
-~~~sh
-python3 tools/directory_branch.py --write && git push origin directory   # after each release, on main
-~~~
-
-- Never commit to `directory` by hand. The directory scans every commit there.
-- The tracked branch can be changed later in the settings of the listing. The repository and the folder cannot.
-- [What the directory checks](https://claude.com/docs/plugins/pre-submission-checklist)
-
 ## After a change
 
 ~~~sh

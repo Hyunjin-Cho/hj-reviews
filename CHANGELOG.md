@@ -8,7 +8,6 @@ All notable changes. Since v10 the report data has `schema_version` 10. Reports 
 
 - Install in Codex as a plugin: `codex plugin marketplace add Hyunjin-Cho/hj-reviews`, then `codex plugin add hj-reviews@hj-reviews`.
 - Show the pixel lighthouse in the terminal of Codex, too. It comes with the plugin, stands still and costs no tokens. Codex asks once whether to trust the hook that shows it.
-- Offer the skills without the logo on the branch `directory`, for the plugin directory of Anthropic.
 - Tell the lead where its tools are when a platform does not fill in the folder of the skill.
 
 ## v10.4.0 — 2026-12-27

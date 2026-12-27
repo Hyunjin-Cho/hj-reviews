@@ -8,8 +8,5 @@
   "homepage": "https://github.com/Hyunjin-Cho/hj-reviews",
   "repository": "https://github.com/Hyunjin-Cho/hj-reviews",
   "license": "MIT",
-  "icon": "./assets/icon.png",
-  "documentationUrl": "https://github.com/Hyunjin-Cho/hj-reviews#readme",
-  "supportUrl": "https://github.com/Hyunjin-Cho/hj-reviews/issues",
   "keywords": ["code-review", "bugs", "security", "report"]
 }

@@ -148,11 +148,9 @@ class PublicReleaseTests(unittest.TestCase):
         self.assertEqual(market['owner']['name'], plugin['author']['name'])
         for folder in ('.antigravity-plugin', '.codex-plugin'):
             other = json.loads((ROOT / folder / 'plugin.json').read_text(encoding='utf-8'))
-            shared = {key: value for key, value in plugin.items() if key not in ('icon', 'documentationUrl', 'supportUrl')}  # only Anthropic's directory reads these
-            self.assertEqual({key: other.get(key) for key in shared}, shared, folder)
+            self.assertEqual({key: other.get(key) for key in plugin}, plugin, folder)
             for name in [other.get('logo'), other.get('hooks'), *(value for key, value in other.get('interface', {}).items() if key in ('logo', 'composerIcon'))]:
                 self.assertTrue(name is None or (ROOT / name).is_file(), name)
-        self.assertTrue((ROOT / plugin['icon']).is_file())
         version = plugin['version']
         display_version = 'v' + version.rsplit('.', 1)[0]
         releases = (ROOT / 'CHANGELOG.md').read_text(encoding='utf-8').splitlines()
