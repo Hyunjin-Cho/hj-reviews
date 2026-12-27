@@ -20,17 +20,26 @@ Look at that agent. If it still works, leave it alone and run the line again. If
 
 The scout has finished, and nobody else has started. Now:
 1. Tell the user in their language what the scout understood: what the project is, its features with their risk, and who would look at what (`team_if_recommended`), as a short table. If something is wrong, they can say so now.
-2. Then the choices from `options`, the recommended one first, each with its reviewers, its tokens and what it means for the result. {more}Ask with your question tool, inside this turn, and start nobody before the answer. Respect any prior explicit choice and local limits.
+2. Then the choices from `options`, the recommended one first, each with its reviewers, its tokens and what it means for the result. {more}Respect local limits, and ask as described below.
    Only offer choices within their budget. If none fit, propose a smaller scope with an explicit account of what remains.
 3. Run the line in `start` with their choice, and with `add_to_start` if that choice has one.
+
+{ask}
 
 ## look
 
 Nothing has been created yet. If `scout_option` exists, offer it separately with its additional cost. Run its command only if the user wants that agent. Otherwise use the current choices. No agents when they ask to work alone. Now:
 1. Read what `read_first` names (README and the like) if you do not know the project, and one or two entry points. You need them for `--about`.
-2. Tell the user in their language and in a few lines: what you found (size, main parts, where the risk is), what will not be read line by line, and the choices from `options`, the recommended one first, each with its reviewers, its tokens and what it means for the result. {more}Ask with your question tool, inside this turn, and start nobody before the answer. Respect any prior explicit choice and local limits.
+2. Tell the user in their language and in a few lines: what you found (size, main parts, where the risk is), what will not be read line by line, and the choices from `options`, the recommended one first, each with its reviewers, its tokens and what it means for the result. {more}Respect local limits, and ask as described below.
    Only offer choices within their budget. If none fit, propose a smaller scope with an explicit account of what remains.
 3. Run `start` with their choice and any `add_to_start`. Use `--focus "..."` for emphasis. In solo deep reviews without a map, add one `--feature "name"` per requested feature in this part. Repeat for all named features, even after resuming a series.
+
+{ask}
+
+## ask
+
+**How to ask.** Start nothing before the user has chosen, not even a review of your own. If your question tool waits for the answer, ask with it inside this turn. If it returns at once, like `request_user_input_async` in Codex, or if you have none, do not use it: write the numbered choices as your last message and end your turn.
+Only the user's own words are a choice. One they already made for this review counts, so do not ask again. A rule in a file such as AGENTS.md or CLAUDE.md, a default or time that has passed is no choice.
 
 ## look less
 
