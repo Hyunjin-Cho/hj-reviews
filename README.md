@@ -76,7 +76,7 @@ python3 -B tools/demo.py --language ko
 
 ## 설치
 
-다섯 가지 방법 중 편한 것 하나를 고르세요.
+**플러그인 설치를 추천합니다.** 리뷰를 시작할 때 등대 로고가 나옵니다. Skills CLI나 직접 복사로 스킬만 설치해도 리뷰 기능은 같지만 로고는 나오지 않습니다. 같은 도구에는 한 가지 방법으로만 설치하세요.
 
 **Claude Code 플러그인**: Claude Code 입력창에 한 줄씩 넣습니다. 첫 줄은 이 저장소를 플러그인 목록에 등록하고, 둘째 줄은 스킬을 설치합니다. 리뷰를 시작하면 움직이는 등대 로고가 뜹니다.
 
@@ -248,7 +248,7 @@ You see a recommended headcount and choose for yourself. With a feature map, exp
 
 ## Install
 
-Pick whichever of the five suits you.
+**We recommend the plugin.** It shows the lighthouse logo when a review starts. With the Skills CLI or a copy you get the same review without the logo. Use only one way per tool.
 
 **Claude Code plugin**: enter these in Claude Code, one line at a time. The first line adds this repository to your plugin list, the second installs the skills. A moving lighthouse logo appears when a review starts.
 
@@ -420,7 +420,7 @@ python3 -B tools/demo.py --language ja
 
 ## インストール
 
-5つの方法から、使いやすいものを1つ選んでください。
+**プラグインでのインストールをおすすめします。** レビューを始めると灯台のロゴが出ます。Skills CLI や手動コピーでスキルだけを入れても、レビューの機能は同じですが、ロゴは出ません。1つのツールには1つの方法だけでインストールしてください。
 
 **Claude Code プラグイン**: Claude Code の入力欄に1行ずつ入力します。1行目でこのリポジトリをプラグインの一覧に登録し、2行目でスキルをインストールします。レビューを始めると、動く灯台のロゴが表示されます。
 
@@ -592,7 +592,7 @@ python3 -B tools/demo.py --language zh-Hans
 
 ## 安装
 
-五种方法里选一种方便的即可。
+**推荐用插件安装。** 审查开始时会出现灯塔标志。用 Skills CLI 或手动复制只安装技能，审查功能相同，但不会出现标志。同一个工具只用一种方式安装。
 
 **Claude Code 插件**：在 Claude Code 的输入框里逐行输入。第一行把这个仓库登记到插件列表，第二行安装技能。审查开始时会出现会动的灯塔标志。
 
@@ -764,7 +764,7 @@ python3 -B tools/demo.py --language zh-Hant
 
 ## 安裝
 
-五種方法裡選一種方便的即可。
+**推薦用外掛安裝。** 審查開始時會出現燈塔標誌。用 Skills CLI 或手動複製只安裝技能，審查功能相同，但不會出現標誌。同一個工具只用一種方式安裝。
 
 **Claude Code 外掛**：在 Claude Code 的輸入框裡逐行輸入。第一行把這個儲存庫登記到外掛清單，第二行安裝技能。審查開始時會出現會動的燈塔標誌。
 
