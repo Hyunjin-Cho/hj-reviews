@@ -1,7 +1,7 @@
 interface:
   display_name: "HJ Review"
   short_description: "Find real bugs and prove them with lines of source"
-  default_prompt: "Use $hj-review (v10.7) to preview scope and token estimates in my language. Wait for my choice before starting the review, agents or tests. Follow the review through to the report."
+  default_prompt: "Use $hj-review (v10.8) to preview scope and token estimates in my language. Wait for my choice before starting the review, agents or tests. Follow the review through to the report."
 
 policy:
   allow_implicit_invocation: false

@@ -1,6 +1,6 @@
 {
   "name": "hj-reviews",
-  "description": "Code review skills for Claude Code, Codex, Antigravity and OpenCode. OpenCode reads this file, the version is in .claude-plugin/plugin.json",
+  "description": "Code review skills for Claude Code, Codex and OpenCode. This file is the OpenCode plugin, its code is in hooks/opencode. The version is in .claude-plugin/plugin.json",
   "license": "MIT",
   "private": true,
   "type": "module",
