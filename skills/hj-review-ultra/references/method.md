@@ -1,18 +1,19 @@
 # How the numbers were found, and what the tools can prove
 
-> **As of:** 2026-12-27 · The measurements below were made to choose the settings of the skill: how much code one reviewer gets, who gets which files, and what is read first. They describe v10.0. The checks and planning allowances added later were not measured this way.
+> **As of:** 2026-12-29 · The measurements below were made to choose the settings of the skill: how much code one reviewer gets, who gets which files, and what is read first. They describe v10.0. The checks and planning allowances added later were not measured this way.
 
 ## What the tools check, and what they cannot know
 
 | The tools check | They cannot know |
 |---|---|
 | Every line in scope was printed for a reviewer. The receipt holds the checksum of the file, and only the tool writes it | whether the reviewer understood the line |
-| Every recorded suspicion ends in a finding, an open question or a dismissal supported by lines printed for that reviewer | what the reviewer noticed and did not write down |
+| Every recorded suspicion ends in a finding, an open question or a dismissal supported by lines printed for that reviewer | what the reviewer noticed and did not write down. So a review without a single note or finding is not called complete but "needs a second look" (since v10.7) |
+| Every part of a finding says something. `TODO`, a single letter and other placeholders are refused (since v10.7) | whether the sentence is true |
 | Each answer cites a span printed for its reviewer. The tool rejects common placeholders, repeated answers and obvious comment-only spans | whether the questions or conclusions are right |
 | High-risk owners record success, failure, recovery, the boundary and test gaps. `--deep` extends this to all mapped owners | what an incomplete map missed |
 | Requested test results match the run records and the reviewed snapshot | whether a test covered the reported bug, or its own output was truthful |
 | Every quoted line is in the file, and no file changed since the start | whether the conclusion is right |
-| Every finding got a verdict from the lead, after the tool had shown its source again. A critical or major one can only be dropped with a line of the project | whether the verdict is right |
+| Every finding got a verdict from the lead, after the tool had shown its source again. Since v10.7 also without agents: there the lead looks for the line that proves its own finding wrong. A critical or major one can only be dropped with a line of the project | whether the verdict is right. How much judging the own findings helps has not been measured |
 | The pages of the report say what the record says | an AI that forges receipts and records on purpose |
 | Passwords, keys, ID and card numbers of a known form are masked, and so are random strings of 20 to 100 characters | secrets of an unknown form, such as a password made of words without a telling name, and values inside images or data that nobody reads |
 | Lines that speak to an AI in a usual wording are named to the reviewer and in the report | a text to an AI in unusual words. The rule that project content is data covers those, and following it is up to the AI |

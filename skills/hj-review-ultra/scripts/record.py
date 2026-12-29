@@ -6,9 +6,11 @@ import json
 
 from _review_common import ALLOWED, SCHEMA, WORKER_SLUG, allowed_message, receipt_name, valid_receipts
 from evidence import add_quotes, evidence_errors, to_evidence
+from quality import thin, unfinished
 from ranges import covers, merged
 
 FINDING = ('title', 'condition', 'impact', 'recommendation', 'why', 'against')
+TOLD = ('title', 'condition', 'impact', 'recommendation', 'why')  # what the reader acts on. against may say that there is nothing
 FLOW = ('id', 'expected', 'basis', 'condition', 'result')
 
 
@@ -33,12 +35,16 @@ def complete(data, root, entries, read):
     return problems + add_quotes(owners, root, entries, read)
 
 
-def finding_errors(finding, label):
+def finding_errors(finding, label, told=True):
     """What a finding needs before anybody can judge or read it."""
     if not isinstance(finding, dict):
         return [f'{label}: not an object']
     missing = [key for key in FINDING if not filled(finding.get(key))]
     errors = [f"{label}: {', '.join(missing)} missing"] if missing else []
+    # 2026-12-29: a critical finding whose reason was "TODO" reached the report, because only empty fields were refused
+    empty = [key for key in FINDING if told and key not in missing and (unfinished(finding[key]) or key in TOLD and thin(finding[key]))]
+    if empty:
+        errors.append(f"{label}: {', '.join(empty)}: write what happens in a sentence, not a placeholder")
     for key in ('priority', 'status'):
         if finding.get(key) not in ALLOWED[f'findings[].{key}']:
             errors.append(allowed_message(label, f'findings[].{key}'))
@@ -47,7 +53,7 @@ def finding_errors(finding, label):
         errors.append(f'{label}: at needs at least one place')
     elif not any(isinstance(e, dict) and e.get('anchor') for e in evidence):
         errors.append(f'{label}: needs an anchor, exact text from the first place you cite')
-    if finding.get('status') == 'needs_check' and not filled(finding.get('next_check')):
+    if finding.get('status') == 'needs_check' and (not filled(finding.get('next_check')) or told and unfinished(finding['next_check'])):
         errors.append(f'{label}: needs_check needs next_check, what to run or look at and what to expect')
     return errors
 
@@ -103,6 +109,13 @@ def join(record, results, root, entries, work):
         record['settled'] += [{**{key: one[key] for key in ('file', 'start', 'end', 'text', 'settled_at', 'because')}, 'worker': worker} for one in result['dropped']]
         record['answers'] = record.get('answers', []) + [{**one, 'worker': worker, **({'finding': f"{worker}-{one['finding']}"} if 'finding' in one else {})} for one in result.get('answers') or []]
         record['limitations'] += [text if worker == 'lead' else f'[{worker}] {text}' for text in result['limitations'] if filled(text)]
-        team.append({'worker': worker, 'findings': len(result['findings']), 'settled': len(result['dropped'])})
+        noted = {n for one in result['findings'] for n in one.get('notes') or () if type(n) is int}
+        team.append({'worker': worker, 'findings': len(result['findings']), 'settled': len(result['dropped']), 'notes': len(noted) + len(result['dropped'])})
     record['team'] = team
     return record, problems
+
+
+def noted(data):
+    """How many suspicions the reviewers wrote down. None for a record that does not say so."""
+    counts = [row.get('notes') for row in data['team'] if isinstance(row, dict)]
+    return sum(counts) if counts and all(type(n) is int for n in counts) else None

@@ -32,7 +32,7 @@ from init_review import initialize, preview, record_of, scope_arguments, scope_o
 from quality import cites_line, thin
 from record import filled, join, receipts_by_file
 from report_pages import ReviewPages, free_revision, publish
-from review_state import discarded, fingerprint, record_read, recorded_tests, save_atomic
+from review_state import discarded, fingerprint, lead_receipts, record_read, recorded_tests, save_atomic
 from reviewer import LANGUAGE_NAMES, PAGE_BYTES, Desk, lookup_options
 from scout import Scout, begin, budget as scout_budget, prompt as scout_prompt
 from sizing import LEAST, SHARE, choice, estimate, one_review, options, route, seats, size_of, split_parts, tokens
@@ -257,7 +257,7 @@ def start(args):
     if any(not name or name == '*' for name in named) or len(set(named)) != len(named):
         raise UsageError('--feature needs distinct non-empty names')
     args.deep = bool(args.deep or named)
-    contract = {'deep': args.deep, 'features': named, 'tests': args.tests, 'verify_drops': True, 'names_texts_to_an_ai': True}
+    contract = {'deep': args.deep, 'features': named, 'tests': args.tests, 'verify_drops': True, 'names_texts_to_an_ai': True, 'tells_what_happens': True}
     if not args.base:
         contract['series'] = {key: getattr(args, key) for key in SERIES_OPTIONS if getattr(args, key)}
 
@@ -422,8 +422,9 @@ class Lead:
     @cached_property
     def to_judge(self):
         """Findings that touch each other form one group, the most serious first. The lead decides every one. Minor findings of a single reviewer used to go into the report
-        unseen, and in the test every wrong finding was one of those: 5 of 32, while all 16 serious ones were right (2026-12-24)."""
-        return [] if self.alone else groups(self.merged['findings'])
+        unseen, and in the test every wrong finding was one of those: 5 of 32, while all 16 serious ones were right (2026-12-24). Who reviews alone judges the own findings
+        too (2026-12-29): before, they went into the report without a second look."""
+        return groups(self.merged['findings'])
 
     def verdicts(self):
         """({id: verdict}, {id: problem}, [other problems]) from all verdict files. A later line for the same id wins, so a wrong line is repaired by a new one."""
@@ -466,8 +467,8 @@ class Lead:
 
     @cached_property
     def verdict_reads(self):
-        if not self.alone and self.snapshot.get('contract', {}).get('verify_drops'):
-            return self.desk().printed(None)
+        if self.snapshot.get('contract', {}).get('verify_drops'):
+            return receipts_by_file(lead_receipts(self.work, self.alone), self.entries)
         return None
 
     def cites(self, text):
@@ -508,7 +509,7 @@ class Lead:
         head = 'Repair these lines first:\n- ' + '\n- '.join(problems[:20]) + '\n\n' if problems else ''
         shown = [(text, receipts) for text, receipts, ids in pages[number - 1] if wanted or ids & set(left)]
         text = '\n'.join(text for text, _ in shown)
-        print(head + ('' if wanted else section('lead', 'verdicts', file=self.verdict_file(), pages=note) + '\n\n') + notice(text) + text
+        print(head + ('' if wanted else section('lead', 'verdicts', who=section('lead', 'verdicts alone' if self.alone else 'verdicts team'), file=self.verdict_file(), pages=note) + '\n\n') + notice(text) + text
               + f'=== end of page {number} of {len(pages)}')
         sys.stdout.flush()
         self.record(receipt for _, receipts in shown for receipt in receipts)
@@ -640,7 +641,7 @@ class Lead:
             self.state['report'] = last
             self.save()
         view, kept = result['view'], Counter(f['priority'] for f in data['findings'] if f['status'] == 'accepted')
-        print(json.dumps({'status': result['review_status'], 'report': last['path'], 'data': last['data'], 'accepted': dict(sorted(kept.items())),
+        print(json.dumps({'status': 'unconfirmed' if result['unconfirmed'] else result['review_status'], 'report': last['path'], 'data': last['data'], 'accepted': dict(sorted(kept.items())),
                           **({'tests': [c['outcome'] for c in data['checks']] or ['not run']} if data.get('tests_requested') else {}),
                           'open_questions': sum(f['status'] == 'needs_check' for f in data['findings']), 'read': f"{view['read']:,} of {view['lines']:,} lines in {view['files']:,} files",
                           **({'not_read': list(view['unread'])[:12]} if view['unread'] else {}), **({'not_opened': list(view['unopened'])[:12]} if view['unopened'] else {}),

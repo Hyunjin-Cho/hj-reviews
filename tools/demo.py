@@ -68,6 +68,8 @@ def build(base, language, say):
         'dropped': [{'note': 2, 'settled_at': 'save.py:8', 'because': say['because']}],
         'flows': [{'expected': say['expected'], 'basis': 'save.py:1', 'condition': say['condition'], 'result': say['result'], 'at': ['save.py:1-8']}],
         'limitations': [say['limitation']]}, ensure_ascii=False), encoding='utf-8')
+    lead('next', draft)  # shows the finding next to its source once more
+    (work / 'verdicts-01.txt').write_text('lead-1 keep\n', encoding='utf-8')
     lead('next', draft)
     check = subprocess.run([sys.executable, '-B', LEAD.with_name('run_tests.py'), draft, '--root', source,
                             '--', sys.executable, '-B', '-m', 'unittest', 'test_save'], capture_output=True, text=True, encoding='utf-8')

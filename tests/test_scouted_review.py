@@ -99,6 +99,8 @@ class WholeWayTests(ScoutedCase):
         said = []
         self.review('lead', ['src/pay.py:6-7 | charge fails'], [finding], step=lambda: said.append(self.next()) or said[-1], answers=answers, flows=[trace()])
         self.assertIn('Pay, then save: src/pay.py, src/save.py', '\n'.join(said))  # the way is named when the pages are done
+        self.assertIn('=== candidate', said[-1])
+        self.verdicts('lead-1 keep')
         self.next()
         self.summary()
         end = self.first(self.next())

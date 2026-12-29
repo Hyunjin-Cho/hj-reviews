@@ -72,7 +72,7 @@ class AnswerTests(ScoutedCase):
         self.assertIn('summary.json', self.next())
         self.summary()
         end = self.first(self.next())
-        self.assertEqual(end['status'], 'complete')
+        self.assertEqual(end['status'], 'unconfirmed')  # answers and a trace, but not one suspicion
         saved = load_json(end['data'])
         self.assertIn('Cart stays intact', Path(end['report']).with_name(Path(end['report']).stem + '-details.md').read_text(encoding='utf-8'))
         from validate_report import check_data
@@ -110,7 +110,7 @@ class BudgetTests(LeadCase):
         path.write_text(json.dumps({'flows': [trace()]}), encoding='utf-8', newline='\n')
         self.assertIn('summary.json', self.next())
         self.summary()
-        self.assertEqual(self.first(self.next())['status'], 'complete')
+        self.assertEqual(self.first(self.next())['status'], 'unconfirmed')
 
     def test_solo_requires_all_named_features(self):
         self.start('alone', '--feature', 'Paying', '--feature', 'Cart')
@@ -126,14 +126,15 @@ class BudgetTests(LeadCase):
         path.write_text(json.dumps({'flows': [trace(), cart]}), encoding='utf-8', newline='\n')
         self.assertIn('summary.json', self.next())
         self.summary()
-        self.assertEqual(self.first(self.next())['status'], 'complete')
+        self.assertEqual(self.first(self.next())['status'], 'unconfirmed')
 
 
 class ExecutionTests(LeadCase):
     def prepare(self, statement='self.assertTrue(True)', *flags):
         self.put('test_checkout.py', 'import unittest\nclass TestCheckout(unittest.TestCase):\n    def test_payment(self):\n        ' + statement + '\n')
         self.start('alone', *flags)
-        return self.review('lead', [], [], step=self.next, flows=self.flows)
+        settled = {'note': 1, 'settled_at': 'src/cart.py:3', 'because': 'The caller gets the new length'}
+        return self.review('lead', ['src/cart.py:2 | nothing comes back'], [], [settled], step=self.next, flows=self.flows)
 
     def execute(self, *command, timeout=10, root=None):
         return run('run_tests.py', self.draft, '--root', root or self.root, '--timeout', timeout, '--',

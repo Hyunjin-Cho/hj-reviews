@@ -105,7 +105,7 @@ class EdgeTests(LeadCase):
         trial = run('run_tests.py', self.draft, '--root', self.root, '--', sys.executable, '-B', '-m', 'unittest', 'test_simple')
         self.assertEqual(trial.returncode, 0, trial.stderr)
         complete = self.first(self.next())
-        self.assertEqual(complete['status'], 'complete')
+        self.assertEqual(complete['status'], 'unconfirmed')  # no note, but the part was printed: the series goes on
         seen = self.look('--after', complete['report'])
         self.assertIn('2 files', seen['read_line_by_line'])
         self.assertIn('1 files', seen['read_in_earlier_reviews'])
@@ -122,7 +122,7 @@ class EdgeTests(LeadCase):
         self.assertNotEqual(complete['report'], repaired['report'])
         self.assertEqual(self.look('--after', repaired['report'])['read_line_by_line'], seen['read_line_by_line'])
         Path(repaired['report']).unlink()
-        self.assertEqual(self.first(self.next())['status'], 'complete')
+        self.assertEqual(self.first(self.next())['status'], 'unconfirmed')
 
     def test_directives_recovery_and_numbered_placeholders(self):
         from quality import has_code, thin, trace_errors

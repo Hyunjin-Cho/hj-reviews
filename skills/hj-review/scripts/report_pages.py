@@ -12,8 +12,10 @@ from urllib.parse import quote
 from _review_common import UsageError, write_new
 from i18n import msg
 from ranges import merged
+from record import noted
 
 FIRST, LISTED, OPEN = 3, 60, 5
+REWORDED = {'read_all', 'read_part', 'by_one', 'read', 'release_note'}  # 2026-12-29: "printed" instead of "read". A report from before that is compared with its own wording
 CODE_SPAN = re.compile(r'(?<!\x60)\x60([^\x60|]+)\x60(?!\x60)')
 
 
@@ -79,7 +81,7 @@ class ReviewPages:
         self.number = {f['id']: n for n, f in enumerate(self.accepted + self.open + self.rejected, 1)}
 
     def t(self, key, **fields):
-        return msg(self.data['report_language'], key, **fields)
+        return msg(self.data['report_language'], key + '_before' if self.view['older'] and key in REWORDED else key, **fields)
 
     def navigation(self, here):
         pages = ((self.t('summary'), self.home), (self.t('details'), self.details), (self.t('evidence'), self.evidence))
@@ -102,7 +104,8 @@ class ReviewPages:
         tally = [f'{t(k)} {counts[k]}' for k in sorted(counts)] or ([] if self.open else [t('none_found')])
         if self.open:
             tally.append(f"{t('open')} {len(self.open)}")
-        status = 'partial' if not done else 'complete_part' if d.get('rest') else 'complete'
+        silent = self.result['unconfirmed']
+        status = 'partial' if not done else 'unconfirmed' if silent else 'complete_part' if d.get('rest') else 'complete'
         lines = [f"# {plain(d['project'])} · {t('code_review')}", '', f"**{t(status)}** · " + ' · '.join(tally), '', short(d['summary'], 900), '']
         if d.get('tests_requested'):
             results = Counter(check['outcome'] for check in d['checks'])
@@ -127,7 +130,7 @@ class ReviewPages:
                 lines += ['', f"[{t('more', n=len(self.open) - OPEN)}]({self.details})"]
             lines.append('')
         lines += self.features()
-        return lines + ['## ' + t('scope'), '', *self.scope(), '', t('release_note' if done else 'release_note_partial'), '', self.navigation(self.home)]
+        return lines + ['## ' + t('scope'), '', *self.scope(), '', t('release_note_partial' if not done else 'release_note_unconfirmed' if silent else 'release_note'), '', self.navigation(self.home)]
 
     def tally(self, ids):
         """How many findings of which kind, or a dash."""
@@ -153,6 +156,8 @@ class ReviewPages:
         d, v, t = self.data, self.view, self.t
         agents = d['approval']['agents']
         lines = [t('read_all' if v['read'] == v['lines'] else 'read_part', files=f"{v['files']:,}", lines=f"{v['lines']:,}", read=f"{v['read']:,}") + ' ' + t('by_many' if agents else 'by_one', n=agents) + ('' if d['checks'] else ' ' + t('not_run'))]
+        if not v['older'] and (notes := noted(d)) is not None:
+            lines.append(t('counts', notes=f'{notes:,}', found=f'{len(self.accepted) + len(self.open):,}'))
         if d.get('scope_note'):
             lines.append(plain(d['scope_note']) + (' ' + t('go_on') if d.get('rest') else ''))
         if v['unread']:

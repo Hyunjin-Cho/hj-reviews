@@ -60,7 +60,7 @@ class AloneTests(ProjectCase):
             (work / 'summary.json').write_text('{"summary": "Fine."}', encoding='utf-8', newline='\n')
             self.assertIn('summary.json needs', step('lead.py', 'next', draft))
             (work / 'summary.json').write_text('{"summary": "An empty list adds up to zero as expected."}', encoding='utf-8', newline='\n')
-            self.assertIn('"status": "complete"', step('lead.py', 'next', draft))
+            self.assertIn('"status": "unconfirmed"', step('lead.py', 'next', draft))
 
     def test_the_example_report_builds_in_every_language(self):
         said = json.loads((REPO / 'examples/save-cancel/review.json').read_text(encoding='utf-8'))

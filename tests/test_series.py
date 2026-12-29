@@ -114,7 +114,7 @@ class WholeSeriesTests(LeadCase):
         out = self.start('alone', '--lines', '30000')
         self.assertIn('left_for_later_reviews', out)
         mine = load_json(self.work / 'assign-lead.json')['files'][0]['file']
-        self.review('lead', [], [], step=self.next, flows=[{**self.flows[0], 'at': [f'{mine}:1']}])
+        self.review('lead', [f'{mine}:1 | never used'], [], [{'note': 1, 'settled_at': f'{mine}:1', 'because': 'It is a plain value'}], step=self.next, flows=[{**self.flows[0], 'at': [f'{mine}:1']}])
         self.summary()
         out = self.next()
         end = self.first(out)

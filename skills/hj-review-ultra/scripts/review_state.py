@@ -58,6 +58,11 @@ def save_atomic(path, obj):
         Path(tmp).unlink(missing_ok=True)
 
 
+def lead_receipts(work, alone):
+    """What the lead has seen: the source next to the findings and its own lookups. Who reviews alone has also read the pages."""
+    return [work / receipt_name(reader) for reader in ((None, 'lead') if alone else (None,))]
+
+
 def record_read(work, worker, result):
     """A receipt for lines that were printed: only these count as read."""
     fields = {key: result[key] for key in ('file', 'start', 'end', 'sha256', 'bytes')}
