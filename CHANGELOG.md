@@ -4,6 +4,10 @@
 
 All notable changes. Since v10 the report data has `schema_version` 10. Reports of older versions are checked with the version that wrote them.
 
+## v10.8 — 2026-12-29
+
+- Drop Antigravity. Its plugin, hook and pictures are gone. A copy that is installed there gets no more updates. Claude Code, Codex and OpenCode are supported.
+
 ## v10.7 — 2026-12-29
 
 - Install in OpenCode as a plugin: `opencode plugin add github:Hyunjin-Cho/hj-reviews`. It brings the two skills, the commands `/hj-review` and `/hj-review-ultra` and the moving lighthouse in the terminal.

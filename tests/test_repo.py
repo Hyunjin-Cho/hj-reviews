@@ -126,8 +126,8 @@ class PublicReleaseTests(unittest.TestCase):
                                     'ec71' + '19c', '/Us' + 'ers/']), re.I)
 
     def public_files(self):
-        roots = [ROOT / 'skills', ROOT / 'tools', ROOT / 'tests', ROOT / 'examples', ROOT / 'hooks', ROOT / '.claude-plugin', ROOT / '.antigravity-plugin', ROOT / '.codex-plugin']
-        files = [*ROOT.glob('README*.md'), ROOT / 'CHANGELOG.md', ROOT / 'LICENSE', ROOT / '.gitignore', ROOT / 'package.json', ROOT / 'hooks.json']
+        roots = [ROOT / 'skills', ROOT / 'tools', ROOT / 'tests', ROOT / 'examples', ROOT / 'hooks', ROOT / '.claude-plugin', ROOT / '.codex-plugin']
+        files = [*ROOT.glob('README*.md'), ROOT / 'CHANGELOG.md', ROOT / 'LICENSE', ROOT / '.gitignore', ROOT / 'package.json']
         for root in roots:
             files += [p for p in root.rglob('*') if p.is_file() and '__pycache__' not in p.parts and p.name != '.DS_Store']
         return [p for p in files if p.resolve() != Path(__file__).resolve()]
@@ -146,7 +146,7 @@ class PublicReleaseTests(unittest.TestCase):
         entry = market['plugins'][0]
         self.assertEqual((plugin['name'], entry['name'], entry['source']), ('hj-reviews', 'hj-reviews', './'))
         self.assertEqual(market['owner']['name'], plugin['author']['name'])
-        for folder in ('.antigravity-plugin', '.codex-plugin'):
+        for folder in ('.codex-plugin',):
             other = json.loads((ROOT / folder / 'plugin.json').read_text(encoding='utf-8'))
             self.assertEqual({key: other.get(key) for key in plugin}, plugin, folder)
             for name in [other.get('logo'), other.get('hooks'), *(value for key, value in other.get('interface', {}).items() if key in ('logo', 'composerIcon'))]:

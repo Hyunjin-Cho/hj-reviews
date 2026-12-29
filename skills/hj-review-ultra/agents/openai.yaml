@@ -1,7 +1,7 @@
 interface:
   display_name: "HJ Review Ultra"
   short_description: "Review large codebases with up to 20 reviewers"
-  default_prompt: "Use $hj-review-ultra (v10.7) to preview scope and token estimates in my language. Wait for my choice before starting the review, agents or tests. Follow the review through to the report."
+  default_prompt: "Use $hj-review-ultra (v10.8) to preview scope and token estimates in my language. Wait for my choice before starting the review, agents or tests. Follow the review through to the report."
 
 policy:
   allow_implicit_invocation: false
