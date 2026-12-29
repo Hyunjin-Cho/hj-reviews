@@ -35,6 +35,10 @@ class CodexLogoTests(unittest.TestCase):
         for prompt in ('', 'hj-review', '$hj-review-notes', '$my-hj-review', '$other:hj-review', '$hj-review:x', 'x$hj-review'):
             self.assertIsNone(self.logo(prompt), prompt)
 
+    def test_it_shows_the_whole_version(self):
+        version = json.loads((ROOT / '.codex-plugin/plugin.json').read_text(encoding='utf-8'))['version']
+        self.assertIn(f'HJ REVIEW v{version} ', re.sub(r'\x1b\[[\d;]*m', '', self.logo('$hj-review')))  # 2026-12-29: v10.6 was shown as v10
+
     def test_only_a_terminal_gets_colors(self):
         for program in ('codex_vscode', 'Codex Desktop', 'codex_exec'):
             self.assertIsNone(self.logo('$hj-review', program), program)

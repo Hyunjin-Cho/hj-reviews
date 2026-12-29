@@ -127,7 +127,7 @@ class PublicReleaseTests(unittest.TestCase):
 
     def public_files(self):
         roots = [ROOT / 'skills', ROOT / 'tools', ROOT / 'tests', ROOT / 'examples', ROOT / 'hooks', ROOT / '.claude-plugin', ROOT / '.antigravity-plugin', ROOT / '.codex-plugin']
-        files = [*ROOT.glob('README*.md'), ROOT / 'CHANGELOG.md', ROOT / 'LICENSE', ROOT / '.gitignore']
+        files = [*ROOT.glob('README*.md'), ROOT / 'CHANGELOG.md', ROOT / 'LICENSE', ROOT / '.gitignore', ROOT / 'package.json', ROOT / 'hooks.json']
         for root in roots:
             files += [p for p in root.rglob('*') if p.is_file() and '__pycache__' not in p.parts and p.name != '.DS_Store']
         return [p for p in files if p.resolve() != Path(__file__).resolve()]
@@ -151,6 +151,10 @@ class PublicReleaseTests(unittest.TestCase):
             self.assertEqual({key: other.get(key) for key in plugin}, plugin, folder)
             for name in [other.get('logo'), other.get('hooks'), *(value for key, value in other.get('interface', {}).items() if key in ('logo', 'composerIcon'))]:
                 self.assertTrue(name is None or (ROOT / name).is_file(), name)
+        opencode = json.loads((ROOT / 'package.json').read_text(encoding='utf-8'))
+        self.assertEqual(opencode['name'], plugin['name'])
+        self.assertNotIn('version', opencode)  # npm wants three numbers. OpenCode reads the one of plugin.json
+        self.assertTrue(all((ROOT / name).is_file() for name in opencode['exports'].values()), opencode['exports'])
         version = plugin['version']
         self.assertRegex(version, r'^\d+\.\d+$')  # 2026-12-27: two numbers, the same everywhere
         display_version = 'v' + version
@@ -163,6 +167,8 @@ class PublicReleaseTests(unittest.TestCase):
             title = next(l for l in (ROOT / 'skills' / skill / 'SKILL.md').read_text(encoding='utf-8').splitlines()
                          if l.startswith('# '))
             self.assertTrue(title.startswith(f'# {skill} {display_version} · '), title)
+            text = (ROOT / 'skills' / skill / 'SKILL.md').read_text(encoding='utf-8')
+            self.assertRegex(text, r'\A---\n(?:.*\n)*?description: >\n(?:  .*\n)+(?:.*\n)*?---\n')  # the form hooks/opencode/skills.ts reads
             metadata = (ROOT / 'skills' / skill / 'agents' / 'openai.yaml').read_text(encoding='utf-8')
             self.assertIn(f'${skill} ({display_version})', metadata)
         self.assertIn('MIT License', (ROOT / 'LICENSE').read_text(encoding='utf-8'))

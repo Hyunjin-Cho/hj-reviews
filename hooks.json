@@ -1,0 +1,11 @@
+{
+  "hj-reviews-logo": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python3 ./hooks/agy_logo.py",
+        "timeout": 5
+      }
+    ]
+  }
+}

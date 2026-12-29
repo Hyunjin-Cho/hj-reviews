@@ -32,7 +32,7 @@ export const register: Register = on => {
   on('ui.render', { component: 'Placed' }, async ($, e, next) => {
     const { id, plugin } = e.props
     if (plugin !== $.plugin.name || !id.startsWith('logo')) return next(e)
-    version ||= String(JSON.parse(await $.fs.read(`${$.plugin.root}/.claude-plugin/plugin.json`)).version).replace(/\.0$/, '')
+    version ||= String(JSON.parse(await $.fs.read(`${$.plugin.root}/.claude-plugin/plugin.json`)).version)
     const ultra = id.includes('ultra')
     if (e.surface !== 'terminal') {
       const { Svg } = $.ui.resolve(e)

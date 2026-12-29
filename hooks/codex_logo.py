@@ -57,7 +57,7 @@ def logo(event, environment=os.environ, width=columns):
     called = CALLED.search(event['prompt'])
     if not called or not in_a_terminal(event):
         return None
-    version = json.loads((HERE.parent / '.codex-plugin' / 'plugin.json').read_text(encoding='utf-8'))['version'].rsplit('.', 1)[0]
+    version = json.loads((HERE.parent / '.codex-plugin' / 'plugin.json').read_text(encoding='utf-8'))['version']
     lines = [f"\x1b[33mHJ REVIEW v{version}\x1b[0m  {'ultra, ' if called[1].endswith('ultra') else ''}reading every line"]
     # The Terminal of older Macs shows wrong colors. It is the one without COLORTERM
     if 'NO_COLOR' not in environment and (environment.get('COLORTERM') or environment.get('TERM_PROGRAM') != 'Apple_Terminal'):
