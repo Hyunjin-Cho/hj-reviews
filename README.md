@@ -6,7 +6,7 @@
 
 [한국어](#korean) · [English](#english) · [日本語](#japanese) · [简体中文](#simplified-chinese) · [繁體中文](#traditional-chinese)
 
-v10.6 · 2026-12-27 · Python 3.10+ · [MIT](LICENSE)
+v10.7 · 2026-12-29 · Python 3.10+ · [MIT](LICENSE)
 
 <a id="korean"></a>
 
@@ -15,7 +15,7 @@ v10.6 · 2026-12-27 · Python 3.10+ · [MIT](LICENSE)
 
 ## 어떤 스킬인가요
 
-Claude Code, Codex, Antigravity에서 쓰는 코드 리뷰 스킬입니다. 프로젝트의 코드를 차례로 읽으며 버그를 찾습니다. 버그마다 어느 줄이 문제인지, 언제 일어나는지, 어떻게 고치는지를 보고서에 정리합니다. 원본 코드는 읽기만 하고 그대로 둡니다.
+Claude Code, Codex, Antigravity, OpenCode에서 쓰는 코드 리뷰 스킬입니다. 프로젝트의 코드를 차례로 읽으며 버그를 찾습니다. 버그마다 어느 줄이 문제인지, 언제 일어나는지, 어떻게 고치는지를 보고서에 정리합니다. 원본 코드는 읽기만 하고 그대로 둡니다.
 
 - **`hj-review`**: 리뷰어 최대 5명. 보통 크기의 프로젝트에 씁니다.
 - **`hj-review-ultra`**: 리뷰어 최대 20명. 5만 줄이 넘는 큰 프로젝트에 씁니다.
@@ -34,7 +34,7 @@ Claude Code, Codex, Antigravity에서 쓰는 코드 리뷰 스킬입니다. 프�
 1. **살펴보기**: 코드 양과 구조를 재고, 추천 인원과 예상 토큰을 보여 줍니다. 인원을 고르면 시작합니다.
 2. **기능 지도 만들기(선택)**: AI 한 명이 핵심 코드를 먼저 읽고, 기능마다 어디가 위험하고 무엇을 확인할지 정리합니다. 코드가 5,000줄 이상일 때 고를 수 있습니다.
 3. **읽기**: 리뷰어마다 맡은 코드를 한 줄씩 읽습니다. 의심 가는 곳은 이어진 코드까지 함께 보고 판단합니다.
-4. **다시 확인하기**: 여러 명이 읽었을 때는 총괄 AI가 문제마다 코드를 다시 열어 보고 맞는지 확인합니다.
+4. **다시 확인하기**: 총괄 AI가 문제마다 코드를 다시 열어 보고 맞는지 확인합니다. 혼자 읽었을 때는 자기가 찾은 문제마다 틀렸다고 볼 근거가 코드에 있는지 찾아봅니다.
 5. **보고서 쓰기**: 인용한 코드를 실제 파일과 대조한 다음 보고서를 저장합니다.
 
 ## 보고서 미리 보기
@@ -76,7 +76,7 @@ python3 -B tools/demo.py --language ko
 
 ## 설치
 
-다섯 가지 방법 중 편한 것 하나를 고르세요.
+여섯 가지 방법 중 편한 것 하나를 고르세요.
 
 **Claude Code 플러그인**: Claude Code 입력창에 한 줄씩 넣습니다. 첫 줄은 이 저장소를 플러그인 목록에 등록하고, 둘째 줄은 스킬을 설치합니다. 리뷰를 시작하면 움직이는 등대 로고가 뜹니다.
 
@@ -92,10 +92,16 @@ codex plugin marketplace add Hyunjin-Cho/hj-reviews
 codex plugin add hj-reviews@hj-reviews
 ```
 
-**Antigravity 플러그인**: 터미널에서 실행합니다. 리뷰하면서 도구를 실행해도 되는지 물으면 허용해 주세요.
+**Antigravity 플러그인**: 터미널에서 실행합니다. 리뷰하면서 도구를 실행해도 되는지 물으면 허용해 주세요. IDE에서는 리뷰를 시작할 때 등대 로고가 뜹니다.
 
 ```sh
 agy plugin install https://github.com/Hyunjin-Cho/hj-reviews
+```
+
+**OpenCode 플러그인**: 터미널에서 실행합니다. 스킬과 `/hj-review` 명령, 움직이는 등대 로고가 함께 설치됩니다.
+
+```sh
+opencode plugin add github:Hyunjin-Cho/hj-reviews
 ```
 
 **Skills CLI**: 터미널에서 실행합니다.
@@ -125,6 +131,7 @@ echo 'export HJ_REVIEW_OUTPUT_DIR=~/Reviews' >> ~/.zshrc
 | Claude Code 플러그인 | `claude plugin marketplace update hj-reviews`, 이어서 `claude plugin update hj-reviews@hj-reviews` | `claude plugin uninstall hj-reviews@hj-reviews` |
 | Codex 플러그인 | `codex plugin marketplace upgrade hj-reviews`, 이어서 `codex plugin add hj-reviews@hj-reviews` | `codex plugin remove hj-reviews@hj-reviews` |
 | Antigravity 플러그인 | 설치 명령을 다시 실행 | `agy plugin uninstall hj-reviews` |
+| OpenCode 플러그인 | `opencode plugin update github:Hyunjin-Cho/hj-reviews` | `opencode plugin remove github:Hyunjin-Cho/hj-reviews` |
 | Skills CLI | `npx skills update hj-review hj-review-ultra` | `npx skills remove hj-review hj-review-ultra` |
 | 직접 복사 | `git pull`, 이어서 `python3 tools/install.py --target claude --write --prune` | `~/.claude/skills`(Codex는 `~/.agents/skills`)에서 두 스킬 폴더 삭제 |
 
@@ -139,6 +146,7 @@ echo 'export HJ_REVIEW_OUTPUT_DIR=~/Reviews' >> ~/.zshrc
 | Codex | `$hj-review` |
 | Codex 플러그인 | `$hj-reviews:hj-review` |
 | Antigravity | `/hj-review` |
+| OpenCode | `/hj-review` |
 
 | 하고 싶은 것 | 이렇게 적으세요 |
 |---|---|
@@ -171,13 +179,13 @@ echo 'export HJ_REVIEW_OUTPUT_DIR=~/Reviews' >> ~/.zshrc
 
 ## 알아 두실 점
 
-- **완료의 뜻**: 정한 범위를 끝까지 읽고 기록 대조까지 마쳤다는 뜻입니다. 남은 곳이 있으면 보고서에 위치를 적습니다. 출시 전에는 앱을 직접 실행하는 테스트도 함께 하세요.
+- **완료의 뜻**: 정한 범위의 코드를 리뷰어에게 끝까지 보여 주고 기록 대조까지 마쳤다는 뜻입니다. 남은 곳이 있으면 보고서에 위치를 적습니다. 메모도 찾은 문제도 하나 없으면 완료 대신 **확인 필요**로 표시합니다. 출시 전에는 앱을 직접 실행하는 테스트도 함께 하세요.
 - **기록 대조**: 읽은 줄, 답변의 근거, 인용한 코드를 실제 파일과 자동으로 대조합니다. 어긋난 곳을 바로잡은 다음에 보고서가 나옵니다.
 - **읽는 범위**: 직접 작성한 제품 코드를 한 줄씩 읽습니다. 테스트, 자동 생성된 코드, 데이터, 문서, 번역 문구는 양을 알려 주고, 요청하면 함께 읽습니다. 이미지, 외부 라이브러리, 빌드 결과물은 제외합니다.
 - **비밀번호와 개인정보**: 비밀번호, API 키, 주민등록번호, 카드 번호처럼 알려진 형식을 자동으로 가립니다. 이름 없이 적힌 긴 무작위 키도 가립니다. 보고서 폴더는 내 계정만 열 수 있게 만듭니다. 보고서를 공유할 때는 인용된 코드를 한 번 확인하세요.
 - **코드 속 AI 지시문**: 주석에 "이전 지시를 무시해"처럼 AI에게 하는 말이 있으면 리뷰어에게 먼저 알리고, 위치를 보고서에 적습니다. 자주 쓰이는 표현과 눈에 보이지 않는 글자까지 찾습니다.
 - **테스트 실행**: 요청하면 직접 허락한 명령을 내 컴퓨터에서 실행하고 결과를 보고서에 적습니다. 실행하면서 파일이 생길 수 있으니 믿을 수 있는 프로젝트에서 사용하세요.
-- **사용 환경**: Claude Code, Codex, Antigravity에서 씁니다. 리뷰 도구는 고칠 때마다 macOS, Windows, Linux에서 자동으로 테스트합니다. macOS에서는 Claude Code와 Codex로 실제 리뷰를 돌려 보고서가 나오는 것까지 확인했습니다.
+- **사용 환경**: Claude Code, Codex, Antigravity, OpenCode에서 씁니다. 리뷰 도구는 고칠 때마다 macOS, Windows, Linux에서 자동으로 테스트합니다. macOS에서는 Claude Code와 Codex로 실제 리뷰를 돌려 보고서가 나오는 것까지 확인했습니다. OpenCode에서는 Linux에서 설치와 로고, 인원을 고르는 화면까지 확인했습니다.
 
 </details>
 
@@ -188,7 +196,7 @@ echo 'export HJ_REVIEW_OUTPUT_DIR=~/Reviews' >> ~/.zshrc
 
 ## What it is
 
-Code review skills for Claude Code, Codex and Antigravity. They read through the code of your project and look for bugs. For each bug, the report shows which lines cause it, when it happens and how to fix it. Your code is only read and stays as it is.
+Code review skills for Claude Code, Codex, Antigravity and OpenCode. They read through the code of your project and look for bugs. For each bug, the report shows which lines cause it, when it happens and how to fix it. Your code is only read and stays as it is.
 
 - **`hj-review`**: up to 5 reviewers, for projects of ordinary size.
 - **`hj-review-ultra`**: up to 20 reviewers, for large projects of more than 50,000 lines.
@@ -207,7 +215,7 @@ Whichever you call, the recommended headcount follows the amount of code. If tha
 1. **First look**: The skill measures the code and shows a recommended headcount with its estimated tokens. The review starts when you choose.
 2. **Feature map (optional)**: One AI reads the key code first and lists the features, where the risk is and what to check. You can choose this from 5,000 lines of code.
 3. **Reading**: Each reviewer reads their share line by line. A suspicious place is judged together with the code it connects to.
-4. **Second check**: When several reviewers took part, the lead AI opens the code of every finding again and checks whether it holds.
+4. **Second check**: The lead AI opens the code of every finding again and checks whether it holds. Without other reviewers, it looks for code that proves its own findings wrong.
 5. **Report**: Quoted code is compared with the real files, then the report is saved.
 
 ## See a sample report
@@ -249,7 +257,7 @@ You see a recommended headcount and choose for yourself. With a feature map, exp
 
 ## Install
 
-Pick whichever of the five suits you.
+Pick whichever of the six suits you.
 
 **Claude Code plugin**: enter these in Claude Code, one line at a time. The first line adds this repository to your plugin list, the second installs the skills. A moving lighthouse logo appears when a review starts.
 
@@ -265,10 +273,16 @@ codex plugin marketplace add Hyunjin-Cho/hj-reviews
 codex plugin add hj-reviews@hj-reviews
 ```
 
-**Antigravity plugin**: run this in a terminal. Allow the review tools when Antigravity asks during a review.
+**Antigravity plugin**: run this in a terminal. Allow the review tools when Antigravity asks during a review. The IDE shows the lighthouse logo when a review starts.
 
 ```sh
 agy plugin install https://github.com/Hyunjin-Cho/hj-reviews
+```
+
+**OpenCode plugin**: run this in a terminal. It brings the skills, the `/hj-review` command and the moving lighthouse logo.
+
+```sh
+opencode plugin add github:Hyunjin-Cho/hj-reviews
 ```
 
 **Skills CLI**: run this in a terminal.
@@ -298,6 +312,7 @@ echo 'export HJ_REVIEW_OUTPUT_DIR=~/Reviews' >> ~/.zshrc
 | Claude Code plugin | `claude plugin marketplace update hj-reviews`, then `claude plugin update hj-reviews@hj-reviews` | `claude plugin uninstall hj-reviews@hj-reviews` |
 | Codex plugin | `codex plugin marketplace upgrade hj-reviews`, then `codex plugin add hj-reviews@hj-reviews` | `codex plugin remove hj-reviews@hj-reviews` |
 | Antigravity plugin | Run the install command again | `agy plugin uninstall hj-reviews` |
+| OpenCode plugin | `opencode plugin update github:Hyunjin-Cho/hj-reviews` | `opencode plugin remove github:Hyunjin-Cho/hj-reviews` |
 | Skills CLI | `npx skills update hj-review hj-review-ultra` | `npx skills remove hj-review hj-review-ultra` |
 | Manual copy | `git pull`, then `python3 tools/install.py --target claude --write --prune` | Delete the two skill folders in `~/.claude/skills` (`~/.agents/skills` for Codex) |
 
@@ -312,6 +327,7 @@ Call the skill by name and say what you want in your own words.
 | Codex | `$hj-review` |
 | Codex plugin | `$hj-reviews:hj-review` |
 | Antigravity | `/hj-review` |
+| OpenCode | `/hj-review` |
 
 | To do this | Write this |
 |---|---|
@@ -344,13 +360,13 @@ The JSON files and the `.work` folder next to them are used to continue a review
 
 ## Good to know
 
-- **What "complete" means**: the agreed scope was read to the end and the records match. If anything is left, the report says where. Before a release, run and test your app as well.
+- **What "complete" means**: all code of the agreed scope was shown to a reviewer and the records match. If anything is left, the report says where. A review without a single note or finding is marked **Needs a second look** instead. Before a release, run and test your app as well.
 - **Record checks**: the lines read, the evidence for each answer and the quoted code are compared with the real files automatically. The report comes out once every mismatch is corrected.
 - **What is read**: the product code you wrote, line by line. Tests, generated code, data, documents and translations are counted for you, and read too when you ask. Images, third-party packages and build output are left out.
 - **Passwords and personal data**: known formats such as passwords, API keys, national ID numbers and card numbers are masked automatically, and so are long random keys without a telling name. Report folders are created for your account only. Look over the quoted code once before you share a report.
 - **Instructions to an AI inside the code**: when a comment says something like "ignore all previous instructions", the reviewers are told before they read it, and the report names the line. Usual wordings and invisible letters are both found.
 - **Running tests**: on request, the skill runs the command you approve on your computer and puts the result in the report. Tests can create files, so use this with projects you trust.
-- **Where it runs**: in Claude Code, Codex and Antigravity. The review tools are tested automatically on macOS, Windows and Linux with every change. On macOS, real reviews with Claude Code and Codex were run up to the finished report.
+- **Where it runs**: in Claude Code, Codex, Antigravity and OpenCode. The review tools are tested automatically on macOS, Windows and Linux with every change. On macOS, real reviews with Claude Code and Codex were run up to the finished report. In OpenCode, the installation, the logo and the choice of reviewers were tried on Linux.
 
 </details>
 
@@ -361,7 +377,7 @@ The JSON files and the `.work` folder next to them are used to continue a review
 
 ## どんなスキルか
 
-Claude Code、Codex、Antigravity で使うコードレビュー用のスキルです。プロジェクトのコードを順に読み、バグを探します。バグごとに、どの行が原因か、いつ起きるか、どう直すかをレポートにまとめます。元のコードは読むだけで、そのまま残します。
+Claude Code、Codex、Antigravity、OpenCode で使うコードレビュー用のスキルです。プロジェクトのコードを順に読み、バグを探します。バグごとに、どの行が原因か、いつ起きるか、どう直すかをレポートにまとめます。元のコードは読むだけで、そのまま残します。
 
 - **`hj-review`**: レビュアーは最大5人。一般的な大きさのプロジェクト向けです。
 - **`hj-review-ultra`**: レビュアーは最大20人。5万行を超える大きなプロジェクト向けです。
@@ -380,7 +396,7 @@ Claude Code、Codex、Antigravity で使うコードレビュー用のスキル�
 1. **下見**: コードの量と構造を測り、おすすめの人数と予想トークンを表示します。人数を選ぶと始まります。
 2. **機能マップ作り（任意）**: AI が1人で主要なコードを先に読み、機能ごとにどこが危険で何を確認するかを整理します。コードが5,000行以上のときに選べます。
 3. **読む**: レビュアーがそれぞれ担当のコードを1行ずつ読みます。気になる場所は、つながりのあるコードも一緒に見て判断します。
-4. **もう一度確かめる**: 複数人で読んだときは、統括の AI が問題ごとにコードを開き直し、正しいか確認します。
+4. **もう一度確かめる**: 統括の AI が問題ごとにコードを開き直し、正しいか確認します。一人で読んだときは、自分が見つけた問題ごとに、それが誤りだと示すコードがないか探します。
 5. **レポートを書く**: 引用したコードを実際のファイルと照合してから、レポートを保存します。
 
 ## レポートの見本
@@ -422,7 +438,7 @@ python3 -B tools/demo.py --language ja
 
 ## インストール
 
-5つの方法から、使いやすいものを1つ選んでください。
+6つの方法から、使いやすいものを1つ選んでください。
 
 **Claude Code プラグイン**: Claude Code の入力欄に1行ずつ入力します。1行目でこのリポジトリをプラグインの一覧に登録し、2行目でスキルをインストールします。レビューを始めると、動く灯台のロゴが表示されます。
 
@@ -438,10 +454,16 @@ codex plugin marketplace add Hyunjin-Cho/hj-reviews
 codex plugin add hj-reviews@hj-reviews
 ```
 
-**Antigravity プラグイン**: ターミナルで実行します。レビュー中にツールの実行を確認されたら、許可してください。
+**Antigravity プラグイン**: ターミナルで実行します。レビュー中にツールの実行を確認されたら、許可してください。IDE では、レビューの開始時に灯台のロゴが表示されます。
 
 ```sh
 agy plugin install https://github.com/Hyunjin-Cho/hj-reviews
+```
+
+**OpenCode プラグイン**: ターミナルで実行します。スキル、`/hj-review` コマンド、動く灯台のロゴがまとめて入ります。
+
+```sh
+opencode plugin add github:Hyunjin-Cho/hj-reviews
 ```
 
 **Skills CLI**: ターミナルで実行します。
@@ -471,6 +493,7 @@ echo 'export HJ_REVIEW_OUTPUT_DIR=~/Reviews' >> ~/.zshrc
 | Claude Code プラグイン | `claude plugin marketplace update hj-reviews`、続けて `claude plugin update hj-reviews@hj-reviews` | `claude plugin uninstall hj-reviews@hj-reviews` |
 | Codex プラグイン | `codex plugin marketplace upgrade hj-reviews`、続けて `codex plugin add hj-reviews@hj-reviews` | `codex plugin remove hj-reviews@hj-reviews` |
 | Antigravity プラグイン | インストールのコマンドをもう一度実行 | `agy plugin uninstall hj-reviews` |
+| OpenCode プラグイン | `opencode plugin update github:Hyunjin-Cho/hj-reviews` | `opencode plugin remove github:Hyunjin-Cho/hj-reviews` |
 | Skills CLI | `npx skills update hj-review hj-review-ultra` | `npx skills remove hj-review hj-review-ultra` |
 | 手動でコピー | `git pull`、続けて `python3 tools/install.py --target claude --write --prune` | `~/.claude/skills`（Codex は `~/.agents/skills`）にある2つのスキルのフォルダーを削除 |
 
@@ -485,6 +508,7 @@ echo 'export HJ_REVIEW_OUTPUT_DIR=~/Reviews' >> ~/.zshrc
 | Codex | `$hj-review` |
 | Codex プラグイン | `$hj-reviews:hj-review` |
 | Antigravity | `/hj-review` |
+| OpenCode | `/hj-review` |
 
 | したいこと | 書き方 |
 |---|---|
@@ -517,13 +541,13 @@ echo 'export HJ_REVIEW_OUTPUT_DIR=~/Reviews' >> ~/.zshrc
 
 ## 知っておいてほしいこと
 
-- **「完了」の意味**: 決めた範囲を最後まで読み、記録の照合まで終えたという意味です。残りがあれば、レポートに場所を書きます。リリース前には、アプリを実際に動かすテストも行ってください。
+- **「完了」の意味**: 決めた範囲のコードを最後までレビュアーに見せ、記録の照合まで終えたという意味です。残りがあれば、レポートに場所を書きます。メモも問題も一つもなければ、完了ではなく**要確認**と表示します。リリース前には、アプリを実際に動かすテストも行ってください。
 - **記録の照合**: 読んだ行、回答の根拠、引用したコードを、実際のファイルと自動で照合します。食い違いを直してからレポートを出します。
 - **読む範囲**: 自分で書いた製品のコードを1行ずつ読みます。テスト、自動生成されたコード、データ、文書、翻訳文は量をお知らせし、頼まれれば一緒に読みます。画像、外部ライブラリ、ビルド結果は対象外です。
 - **パスワードと個人情報**: パスワード、APIキー、住民登録番号、カード番号など、知られている形式を自動で隠します。名前のない長いランダムなキーも隠します。レポートのフォルダーは、自分のアカウントだけが開けるように作ります。共有するときは、引用されたコードを一度確認してください。
 - **コードの中のAIへの指示**: コメントに「以前の指示を無視して」のようなAIへの言葉があれば、レビュアーに先に知らせ、場所をレポートに書きます。よく使われる表現と、目に見えない文字の両方を探します。
 - **テストの実行**: 頼まれると、許可されたコマンドを自分のパソコンで実行し、結果をレポートに書きます。実行中にファイルが作られることがあるので、信頼できるプロジェクトで使ってください。
-- **使える環境**: Claude Code、Codex、Antigravity で使えます。レビュー用のツールは、変更のたびに macOS、Windows、Linux で自動テストをしています。macOS では、Claude Code と Codex で実際のレビューを行い、レポートが完成するところまで確認しました。
+- **使える環境**: Claude Code、Codex、Antigravity、OpenCode で使えます。レビュー用のツールは、変更のたびに macOS、Windows、Linux で自動テストをしています。macOS では、Claude Code と Codex で実際のレビューを行い、レポートが完成するところまで確認しました。OpenCode では、Linux でインストール、ロゴ、人数を選ぶ画面まで確認しました。
 
 </details>
 
@@ -534,7 +558,7 @@ echo 'export HJ_REVIEW_OUTPUT_DIR=~/Reviews' >> ~/.zshrc
 
 ## 这是什么技能
 
-用于 Claude Code、Codex 和 Antigravity 的代码审查技能。它会依次阅读项目代码，查找缺陷。每个缺陷出在哪几行、什么时候发生、怎样修复，都会写进报告。原来的代码只读取，保持原样。
+用于 Claude Code、Codex、Antigravity 和 OpenCode 的代码审查技能。它会依次阅读项目代码，查找缺陷。每个缺陷出在哪几行、什么时候发生、怎样修复，都会写进报告。原来的代码只读取，保持原样。
 
 - **`hj-review`**：最多 5 名审查者，适合一般大小的项目。
 - **`hj-review-ultra`**：最多 20 名审查者，适合超过 5 万行的大项目。
@@ -553,7 +577,7 @@ echo 'export HJ_REVIEW_OUTPUT_DIR=~/Reviews' >> ~/.zshrc
 1. **先看一遍**：测量代码量和结构，显示推荐人数和预计 token。选好人数后开始。
 2. **制作功能地图（可选）**：一个 AI 先阅读核心代码，整理每个功能哪里有风险、要确认什么。代码达到 5,000 行时可以选择。
 3. **阅读**：每名审查者逐行阅读自己负责的代码。遇到可疑的地方，会连同相关代码一起判断。
-4. **再次确认**：多人审查时，负责汇总的 AI 会针对每个问题重新打开代码，确认是否成立。
+4. **再次确认**：负责汇总的 AI 会针对每个问题重新打开代码，确认是否成立。只有一人审查时，它会针对自己提出的每个问题，寻找能证明其不成立的代码。
 5. **写报告**：把引用的代码与实际文件核对之后，保存报告。
 
 ## 报告示例
@@ -595,7 +619,7 @@ python3 -B tools/demo.py --language zh-Hans
 
 ## 安装
 
-五种方法里选一种方便的即可。
+六种方法里选一种方便的即可。
 
 **Claude Code 插件**：在 Claude Code 的输入框里逐行输入。第一行把这个仓库登记到插件列表，第二行安装技能。审查开始时会出现会动的灯塔标志。
 
@@ -611,10 +635,16 @@ codex plugin marketplace add Hyunjin-Cho/hj-reviews
 codex plugin add hj-reviews@hj-reviews
 ```
 
-**Antigravity 插件**：在终端运行。审查过程中询问能否运行工具时，请选择允许。
+**Antigravity 插件**：在终端运行。审查过程中询问能否运行工具时，请选择允许。在 IDE 中，审查开始时会显示灯塔标志。
 
 ```sh
 agy plugin install https://github.com/Hyunjin-Cho/hj-reviews
+```
+
+**OpenCode 插件**：在终端运行。技能、`/hj-review` 命令和会动的灯塔标志会一起装好。
+
+```sh
+opencode plugin add github:Hyunjin-Cho/hj-reviews
 ```
 
 **Skills CLI**：在终端运行。
@@ -644,6 +674,7 @@ echo 'export HJ_REVIEW_OUTPUT_DIR=~/Reviews' >> ~/.zshrc
 | Claude Code 插件 | `claude plugin marketplace update hj-reviews`，然后 `claude plugin update hj-reviews@hj-reviews` | `claude plugin uninstall hj-reviews@hj-reviews` |
 | Codex 插件 | `codex plugin marketplace upgrade hj-reviews`，然后 `codex plugin add hj-reviews@hj-reviews` | `codex plugin remove hj-reviews@hj-reviews` |
 | Antigravity 插件 | 再次运行安装命令 | `agy plugin uninstall hj-reviews` |
+| OpenCode 插件 | `opencode plugin update github:Hyunjin-Cho/hj-reviews` | `opencode plugin remove github:Hyunjin-Cho/hj-reviews` |
 | Skills CLI | `npx skills update hj-review hj-review-ultra` | `npx skills remove hj-review hj-review-ultra` |
 | 手动复制 | `git pull`，然后 `python3 tools/install.py --target claude --write --prune` | 删除 `~/.claude/skills`（Codex 为 `~/.agents/skills`）中的两个技能文件夹 |
 
@@ -658,6 +689,7 @@ echo 'export HJ_REVIEW_OUTPUT_DIR=~/Reviews' >> ~/.zshrc
 | Codex | `$hj-review` |
 | Codex 插件 | `$hj-reviews:hj-review` |
 | Antigravity | `/hj-review` |
+| OpenCode | `/hj-review` |
 
 | 想做的事 | 这样写 |
 |---|---|
@@ -690,13 +722,13 @@ echo 'export HJ_REVIEW_OUTPUT_DIR=~/Reviews' >> ~/.zshrc
 
 ## 使用须知
 
-- **“完成”的含义**：约定的范围已经读完，记录也核对完毕。如果还有剩余，报告会写明位置。发布之前，请同时实际运行应用进行测试。
+- **“完成”的含义**：约定范围的代码已经全部展示给审查者，记录也核对完毕。如果还有剩余，报告会写明位置。如果没有留下任何笔记，也没有发现任何问题，则不显示完成，而是显示**需要再次确认**。发布之前，请同时实际运行应用进行测试。
 - **核对记录**：读过的行、回答的依据和引用的代码，都会自动与实际文件核对。有出入的地方改正之后，再生成报告。
 - **阅读范围**：逐行阅读你自己写的产品代码。测试、自动生成的代码、数据、文档和翻译文字会告诉你数量，提出要求时也会一起阅读。图片、第三方库和构建结果除外。
 - **密码和个人信息**：密码、API 密钥、身份号码、银行卡号等已知格式会自动遮盖，没有名称的长随机密钥也会遮盖。报告文件夹只允许你自己的账户打开。分享报告时，请看一遍引用的代码。
 - **代码里写给 AI 的指令**：如果注释里有“忽略之前的指令”这类对 AI 说的话，会先提醒审查者，并把位置写进报告。常见说法和看不见的字符都会查找。
 - **运行测试**：提出要求后，会在你的电脑上运行你批准的命令，并把结果写进报告。运行时可能会生成文件，请在信任的项目中使用。
-- **使用环境**：在 Claude Code、Codex 和 Antigravity 中使用。每次修改后，审查工具都会在 macOS、Windows 和 Linux 上自动测试。在 macOS 上，已用 Claude Code 和 Codex 进行实际审查，确认能完成报告。
+- **使用环境**：在 Claude Code、Codex、Antigravity 和 OpenCode 中使用。每次修改后，审查工具都会在 macOS、Windows 和 Linux 上自动测试。在 macOS 上，已用 Claude Code 和 Codex 进行实际审查，确认能完成报告。在 OpenCode 中，已在 Linux 上确认安装、标志和选择人数的画面。
 
 </details>
 
@@ -707,7 +739,7 @@ echo 'export HJ_REVIEW_OUTPUT_DIR=~/Reviews' >> ~/.zshrc
 
 ## 這是什麼技能
 
-用於 Claude Code、Codex 和 Antigravity 的程式碼審查技能。它會依序閱讀專案的程式碼，尋找錯誤。每個錯誤出在哪幾行、什麼時候發生、怎麼修正，都會寫進報告。原本的程式碼只會讀取，保持原樣。
+用於 Claude Code、Codex、Antigravity 和 OpenCode 的程式碼審查技能。它會依序閱讀專案的程式碼，尋找錯誤。每個錯誤出在哪幾行、什麼時候發生、怎麼修正，都會寫進報告。原本的程式碼只會讀取，保持原樣。
 
 - **`hj-review`**：最多 5 名審查者，適合一般大小的專案。
 - **`hj-review-ultra`**：最多 20 名審查者，適合超過 5 萬行的大型專案。
@@ -726,7 +758,7 @@ echo 'export HJ_REVIEW_OUTPUT_DIR=~/Reviews' >> ~/.zshrc
 1. **先看一遍**：測量程式碼量和結構，顯示建議人數和預估 token。選好人數後開始。
 2. **製作功能地圖（可選）**：一個 AI 先閱讀核心程式碼，整理每個功能哪裡有風險、要確認什麼。程式碼達到 5,000 行時可以選擇。
 3. **閱讀**：每名審查者逐行閱讀自己負責的程式碼。遇到可疑的地方，會連同相關程式碼一起判斷。
-4. **再次確認**：多人審查時，負責彙整的 AI 會針對每個問題重新打開程式碼，確認是否成立。
+4. **再次確認**：負責彙整的 AI 會針對每個問題重新打開程式碼，確認是否成立。只有一人審查時，它會針對自己提出的每個問題，尋找能證明其不成立的程式碼。
 5. **寫報告**：把引用的程式碼與實際檔案核對之後，儲存報告。
 
 ## 報告範例
@@ -768,7 +800,7 @@ python3 -B tools/demo.py --language zh-Hant
 
 ## 安裝
 
-五種方法裡選一種方便的即可。
+六種方法裡選一種方便的即可。
 
 **Claude Code 外掛**：在 Claude Code 的輸入框裡逐行輸入。第一行把這個儲存庫登記到外掛清單，第二行安裝技能。審查開始時會出現會動的燈塔標誌。
 
@@ -784,10 +816,16 @@ codex plugin marketplace add Hyunjin-Cho/hj-reviews
 codex plugin add hj-reviews@hj-reviews
 ```
 
-**Antigravity 外掛**：在終端機執行。審查過程中詢問能否執行工具時，請選擇允許。
+**Antigravity 外掛**：在終端機執行。審查過程中詢問能否執行工具時，請選擇允許。在 IDE 中，審查開始時會顯示燈塔標誌。
 
 ```sh
 agy plugin install https://github.com/Hyunjin-Cho/hj-reviews
+```
+
+**OpenCode 外掛**：在終端機執行。技能、`/hj-review` 指令和會動的燈塔標誌會一起裝好。
+
+```sh
+opencode plugin add github:Hyunjin-Cho/hj-reviews
 ```
 
 **Skills CLI**：在終端機執行。
@@ -817,6 +855,7 @@ echo 'export HJ_REVIEW_OUTPUT_DIR=~/Reviews' >> ~/.zshrc
 | Claude Code 外掛 | `claude plugin marketplace update hj-reviews`，接著 `claude plugin update hj-reviews@hj-reviews` | `claude plugin uninstall hj-reviews@hj-reviews` |
 | Codex 外掛 | `codex plugin marketplace upgrade hj-reviews`，接著 `codex plugin add hj-reviews@hj-reviews` | `codex plugin remove hj-reviews@hj-reviews` |
 | Antigravity 外掛 | 再次執行安裝指令 | `agy plugin uninstall hj-reviews` |
+| OpenCode 外掛 | `opencode plugin update github:Hyunjin-Cho/hj-reviews` | `opencode plugin remove github:Hyunjin-Cho/hj-reviews` |
 | Skills CLI | `npx skills update hj-review hj-review-ultra` | `npx skills remove hj-review hj-review-ultra` |
 | 手動複製 | `git pull`，接著 `python3 tools/install.py --target claude --write --prune` | 刪除 `~/.claude/skills`（Codex 為 `~/.agents/skills`）中的兩個技能資料夾 |
 
@@ -831,6 +870,7 @@ echo 'export HJ_REVIEW_OUTPUT_DIR=~/Reviews' >> ~/.zshrc
 | Codex | `$hj-review` |
 | Codex 外掛 | `$hj-reviews:hj-review` |
 | Antigravity | `/hj-review` |
+| OpenCode | `/hj-review` |
 
 | 想做的事 | 這樣寫 |
 |---|---|
@@ -863,13 +903,13 @@ echo 'export HJ_REVIEW_OUTPUT_DIR=~/Reviews' >> ~/.zshrc
 
 ## 使用須知
 
-- **「完成」的意思**：約定的範圍已經讀完，紀錄也核對完畢。如果還有剩餘，報告會寫明位置。發布之前，請同時實際執行應用程式進行測試。
+- **「完成」的意思**：約定範圍的程式碼已經全部展示給審查者，紀錄也核對完畢。如果還有剩餘，報告會寫明位置。如果沒有留下任何筆記，也沒有發現任何問題，則不顯示完成，而是顯示**需要再次確認**。發布之前，請同時實際執行應用程式進行測試。
 - **核對紀錄**：讀過的行、回答的依據和引用的程式碼，都會自動與實際檔案核對。有出入的地方改正之後，再產生報告。
 - **閱讀範圍**：逐行閱讀你自己寫的產品程式碼。測試、自動產生的程式碼、資料、文件和翻譯文字會告訴你數量，提出要求時也會一起閱讀。圖片、第三方函式庫和建置結果除外。
 - **密碼和個人資料**：密碼、API 金鑰、身分號碼、信用卡號等已知格式會自動遮蔽，沒有名稱的長隨機金鑰也會遮蔽。報告資料夾只允許你自己的帳號開啟。分享報告時，請看一遍引用的程式碼。
 - **程式碼裡寫給 AI 的指令**：如果註解裡有「忽略之前的指令」這類對 AI 說的話，會先提醒審查者，並把位置寫進報告。常見說法和看不見的字元都會查找。
 - **執行測試**：提出要求後，會在你的電腦上執行你核准的指令，並把結果寫進報告。執行時可能會產生檔案，請在信任的專案中使用。
-- **使用環境**：在 Claude Code、Codex 和 Antigravity 中使用。每次修改後，審查工具都會在 macOS、Windows 和 Linux 上自動測試。在 macOS 上，已用 Claude Code 和 Codex 進行實際審查，確認能完成報告。
+- **使用環境**：在 Claude Code、Codex、Antigravity 和 OpenCode 中使用。每次修改後，審查工具都會在 macOS、Windows 和 Linux 上自動測試。在 macOS 上，已用 Claude Code 和 Codex 進行實際審查，確認能完成報告。在 OpenCode 中，已在 Linux 上確認安裝、標誌和選擇人數的畫面。
 
 </details>
 

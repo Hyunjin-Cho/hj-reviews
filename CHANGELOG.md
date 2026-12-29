@@ -1,8 +1,19 @@
 # Changelog
 
-> **As of** 2026-12-27
+> **As of** 2026-12-29
 
 All notable changes. Since v10 the report data has `schema_version` 10. Reports of older versions are checked with the version that wrote them.
+
+## v10.7 — 2026-12-29
+
+- Install in OpenCode as a plugin: `opencode plugin add github:Hyunjin-Cho/hj-reviews`. It brings the two skills, the commands `/hj-review` and `/hj-review-ultra` and the moving lighthouse in the terminal.
+- Show the lighthouse in the Antigravity IDE, one picture for each skill. The Antigravity CLI cannot show it, so nothing is sent there.
+- Judge every finding also in a review without agents. The lead sees each one next to its source again, looks for the line that proves it wrong, and can drop it with that line. Before, these findings went into the report without a second look, although the documentation said otherwise.
+- Refuse findings without content. A critical finding whose reason was `TODO` used to reach the report.
+- Say in the report that the code was printed for the review, not that it was read, and give the number of notes and findings. A review without a single note or finding is marked "Needs a second look" instead of "Complete".
+- Show the whole version in the logo of Codex. v10.6 was shown as v10.
+
+Reports of earlier versions keep their rules and wording, so they still pass the check.
 
 ## v10.6 — 2026-12-27
 
