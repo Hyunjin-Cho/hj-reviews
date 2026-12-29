@@ -8,6 +8,7 @@
     {
       "name": "hj-reviews",
       "source": "./",
+      "skills": ["./.claude-plugin/skills/hj-review", "./.claude-plugin/skills/hj-review-ultra"],
       "description": "hj-review (up to 5 reviewers) and hj-review-ultra (up to 20, for large codebases). Both look over the project first and let you choose the headcount."
     }
   ]

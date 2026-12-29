@@ -6,7 +6,7 @@
 
 [한국어](#korean) · [English](#english) · [日本語](#japanese) · [简体中文](#simplified-chinese) · [繁體中文](#traditional-chinese)
 
-v10.8 · 2026-12-29 · Python 3.10+ · [MIT](LICENSE)
+v10.9 · 2026-12-29 · Python 3.10+ · [MIT](LICENSE)
 
 <a id="korean"></a>
 
@@ -135,7 +135,6 @@ echo 'export HJ_REVIEW_OUTPUT_DIR=~/Reviews' >> ~/.zshrc
 | 쓰는 곳 | 부르는 이름 |
 |---|---|
 | Claude Code | `/hj-review` |
-| Claude Code 플러그인 | `/hj-reviews:hj-review` |
 | Codex | `$hj-review` |
 | Codex 플러그인 | `$hj-reviews:hj-review` |
 | OpenCode | `/hj-review` |
@@ -308,7 +307,6 @@ Call the skill by name and say what you want in your own words.
 | Where | Name |
 |---|---|
 | Claude Code | `/hj-review` |
-| Claude Code plugin | `/hj-reviews:hj-review` |
 | Codex | `$hj-review` |
 | Codex plugin | `$hj-reviews:hj-review` |
 | OpenCode | `/hj-review` |
@@ -481,7 +479,6 @@ echo 'export HJ_REVIEW_OUTPUT_DIR=~/Reviews' >> ~/.zshrc
 | 使う場所 | 呼び出す名前 |
 |---|---|
 | Claude Code | `/hj-review` |
-| Claude Code プラグイン | `/hj-reviews:hj-review` |
 | Codex | `$hj-review` |
 | Codex プラグイン | `$hj-reviews:hj-review` |
 | OpenCode | `/hj-review` |
@@ -654,7 +651,6 @@ echo 'export HJ_REVIEW_OUTPUT_DIR=~/Reviews' >> ~/.zshrc
 | 使用的工具 | 名字 |
 |---|---|
 | Claude Code | `/hj-review` |
-| Claude Code 插件 | `/hj-reviews:hj-review` |
 | Codex | `$hj-review` |
 | Codex 插件 | `$hj-reviews:hj-review` |
 | OpenCode | `/hj-review` |
@@ -827,7 +823,6 @@ echo 'export HJ_REVIEW_OUTPUT_DIR=~/Reviews' >> ~/.zshrc
 | 使用的工具 | 名字 |
 |---|---|
 | Claude Code | `/hj-review` |
-| Claude Code 外掛 | `/hj-reviews:hj-review` |
 | Codex | `$hj-review` |
 | Codex 外掛 | `$hj-reviews:hj-review` |
 | OpenCode | `/hj-review` |

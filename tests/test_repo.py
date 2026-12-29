@@ -86,6 +86,21 @@ class SiblingTests(unittest.TestCase):
         self.assertEqual(shared.read_bytes(), (self.copy / 'scripts/ranges.py').read_bytes())
         self.assertEqual({name: (self.copy / name).read_bytes() for name in own}, own)
 
+    def test_the_claude_plugin_has_the_same_skills_under_the_long_name(self):
+        shutil.copytree(ROOT / '.claude-plugin/skills', self.root / '.claude-plugin/skills')
+        self.assertEqual(siblings.compare(self.root), [])
+        for path, text in siblings.plugin_skills(self.root).items():
+            name = path.parent.name
+            self.assertIn(f'\nname: hj-reviews:{name}\nmetadata:\n  internal: true\n', text)  # internal: npx skills would install it a second time
+            self.assertNotIn('CLAUDE_SKILL_DIR', text)
+            for used in re.findall(r'\$\{CLAUDE_PLUGIN_ROOT\}/([\w./-]+\.\w+)', text):
+                self.assertTrue((ROOT / used).is_file(), used)
+        skill = self.source / 'SKILL.md'
+        skill.write_text(skill.read_text(encoding='utf-8') + '\nmore\n', encoding='utf-8', newline='\n')
+        self.assertEqual(siblings.compare(self.root), ['Outdated: .claude-plugin/skills/hj-review/SKILL.md'])
+        self.assertEqual(sync_shared.sync(self.root)['plugin'], ['.claude-plugin/skills/hj-review/SKILL.md'])
+        self.assertEqual(sync_shared.sync(self.root, write=True)['problems_after'], [])
+
 
 class CheckRunnerTests(unittest.TestCase):
     CASE = 'import unittest\nclass T(unittest.TestCase):\n    {}def test_one(self):\n        {}\n'
@@ -146,6 +161,7 @@ class PublicReleaseTests(unittest.TestCase):
         entry = market['plugins'][0]
         self.assertEqual((plugin['name'], entry['name'], entry['source']), ('hj-reviews', 'hj-reviews', './'))
         self.assertEqual(market['owner']['name'], plugin['author']['name'])
+        self.assertEqual(sorted(ROOT / folder / 'SKILL.md' for folder in entry['skills']), sorted(siblings.plugin_skills(ROOT)))  # v10.9: the short names
         for folder in ('.codex-plugin',):
             other = json.loads((ROOT / folder / 'plugin.json').read_text(encoding='utf-8'))
             self.assertEqual({key: other.get(key) for key in plugin}, plugin, folder)
