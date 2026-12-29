@@ -36,7 +36,7 @@ Backups go to `~/.hj-reviews/backups`. When something fails, the old state is re
 
 | Tool | Folder | How to call it |
 |---|---|---|
-| Claude Code | `~/.claude/skills`, or the plugin | `/hj-review`, as a plugin `/hj-reviews:hj-review` |
+| Claude Code | `~/.claude/skills`, or the plugin | `/hj-review`. The plugin in `claude -p`: `/hj-reviews:hj-review` |
 | Codex | `~/.agents/skills`, or the plugin | `$hj-review`, as a plugin `$hj-reviews:hj-review` |
 | OpenCode | the plugin in `~/.cache/opencode`, named in `~/.config/opencode/opencode.json`. It also reads `~/.claude/skills` and `~/.agents/skills` | `/hj-review` |
 
@@ -46,6 +46,7 @@ Backups go to `~/.hj-reviews/backups`. When something fails, the old state is re
 - The skills never start by themselves. Claude Code follows `disable-model-invocation`, Codex follows `allow_implicit_invocation: false`, and the OpenCode plugin sets `autoinvoke: false`.
 - Keep one copy per tool. Codex also reads its older folder `~/.codex/skills` and shows a skill twice when it is in both. Remove the old copy there.
 - **Claude Code** runs the three tools without asking, and reads and writes `~/Documents/Code-Reviews`. The rules in `allowed-tools` compare the letters of a command, so quotes, `python3 -B` or a pipe ask again. With another output folder (`HJ_REVIEW_OUTPUT_DIR`) writing there asks too.
+- **The short names of the Claude Code plugin** (2026-12-29, v2.1.358). Since v2.1.216 Claude Code lists the skills of a plugin with its name in front. [hooks/register.tsx](../hooks/register.tsx) registers `/hj-review` and `/hj-review-ultra`, hides the long names and starts them. Claude Code refuses a name that a skill already answers to, so the plugin has its own `SKILL.md` files with the long name in `.claude-plugin/skills`, and `marketplace.json` points to them. `tools/sync_shared.py` makes them from those in `skills/`, `tools/check.py` notices when they are old. The line in the conversation still shows the long name, a plugin cannot change it. Where the hooks do not run, only the long names work. With `claude --plugin-dir` the list shows the long names, because it does not read `marketplace.json`. `metadata.internal` keeps `npx skills` from installing these files (tried with 1.13.0). Codex takes the ones in `skills/` (tried with 0.180.0).
 - **Codex** works with 3 agents at once unless `agents.max_concurrent_threads_per_session` is set (measured 2026-12-23, codex-cli 0.179.0). `lead.py` then works in rounds. In default mode its question tool `request_user_input_async` returns at once and shows the choices only after Shift+Left (seen 2026-12-27, codex-cli 0.180.0). So the lead writes the choices as a message and ends its turn. `codex exec --ephemeral` cannot start agents. In a sandbox pass a folder it may write to with `--output-dir`.
 - **OpenCode** knows no folder like `.claude-plugin`. It reads `package.json` at the top of this repository, so that file has to stay there, and loads [hooks/opencode/server.ts](../hooks/opencode/server.ts), which registers the skills and commands, and [hooks/opencode/tui.tsx](../hooks/opencode/tui.tsx), which draws the logo. `package.json` has no version, because npm wants three numbers. The logo reads the one in `.claude-plugin/plugin.json`. The plugin stays on the commit it installed until `opencode plugin update`. Right after its server starts, that command says once that the plugin is not configured (seen with 2.6.7). A copy of the skills in `~/.config/opencode/skills` is not needed next to it. To try a change, commit it and install it into an empty home folder: `HOME=/tmp/try opencode plugin add "git+file:///path/to/hj-reviews#branch"`. When OpenCode is running, give that one another port first: `HOME=/tmp/try opencode service set port 49911`.
 - **Windows** needs a `python3` command that starts Python 3.10 or later. The Python Install Manager brings one. The commands of the skill use slashes in paths, so that Git Bash reads them.
@@ -70,7 +71,7 @@ Backups go to `~/.hj-reviews/backups`. When something fails, the old state is re
 ## After a change
 
 ~~~sh
-python3 tools/sync_shared.py --write   # copies the shared files from hj-review to hj-review-ultra
+python3 tools/sync_shared.py --write   # copies the shared files from hj-review to hj-review-ultra, makes the SKILL.md files of the Claude Code plugin
 python3 tools/check.py                 # all tests, and whether the two skills still agree. GitHub runs the same line
 ~~~
 

@@ -4,8 +4,13 @@ import { cells, scene, SECONDS, SMALL, svg } from './logo'
 // Shows the logo under the line that starts a review. It never reaches the model, so it costs no tokens.
 const REVIEW = /(?:^|:)hj-review(-ultra)?$/
 const EVERY = 80 // milliseconds between two pictures
+const SHORT = {
+  'hj-review': 'Find bugs in a project or branch and prove them with source. Read-only, up to 5 reviewers',
+  'hj-review-ultra': 'The same for large codebases, up to 20 reviewers',
+}
 
 export const register: Register = on => {
+  shortNames(on)
   const widths = new Map<string, number>() // of the logos that a terminal shows and that still move
   let version = ''
 
@@ -50,5 +55,32 @@ export const register: Register = on => {
         <Raster key="logo" columns={logo.columns} rows={logo.rows} cells={cells(logo)} />
       </Box>
     )
+  })
+}
+
+// Claude Code lists the skills of a plugin as /hj-reviews:hj-review. This lists /hj-review instead, which starts the same skill.
+// The short name is free only because the skills in .claude-plugin/skills carry the long one.
+function shortNames(on: Parameters<Register>[0]) {
+  const long = new Set<string>() // names that have a short one now. Without one, the list keeps the long name
+
+  on('session.start', async ($, e, next) => {
+    for (const [name, description] of Object.entries(SHORT)) {
+      await $.command.register({ name, description }).then(() => long.add(`${$.plugin.name}:${name}`), () => {})
+    }
+    return next(e)
+  })
+
+  on('command.describe', async ($, e, next) => {
+    const shown = await next(e)
+    return long.has(e.command) ? { ...shown, isHidden: true } : shown
+  })
+
+  on('command.run', { command: ['hj-review', 'hj-review-ultra'] }, async ($, e, next) => {
+    const command = `${$.plugin.name}:${e.command}`
+    if (!long.has(command)) return next(e)
+    // claude -p is over before a second command can start
+    if (!(await $.session.surfaces()).length) return { text: `Without a window, please call /${command} instead.`, exitCode: 1 }
+    $.clock.after(1, () => void $.command.run({ command, args: e.args })) // refused while this hook still runs
+    return {}
   })
 }

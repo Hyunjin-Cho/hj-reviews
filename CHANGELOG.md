@@ -4,6 +4,10 @@
 
 All notable changes. Since v10 the report data has `schema_version` 10. Reports of older versions are checked with the version that wrote them.
 
+## v10.9 — 2026-12-29
+
+- Show `/hj-review` and `/hj-review-ultra` in the list of commands of Claude Code when they are installed as a plugin. It showed `/hj-reviews:hj-review`. The long names still work, and `claude -p` needs them.
+
 ## v10.8 — 2026-12-29
 
 - Drop Antigravity. Its plugin, hook and pictures are gone. A copy that is installed there gets no more updates. Claude Code, Codex and OpenCode are supported.
