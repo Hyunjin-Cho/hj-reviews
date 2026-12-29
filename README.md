@@ -131,7 +131,7 @@ echo 'export HJ_REVIEW_OUTPUT_DIR=~/Reviews' >> ~/.zshrc
 | Claude Code 플러그인 | `claude plugin marketplace update hj-reviews`, 이어서 `claude plugin update hj-reviews@hj-reviews` | `claude plugin uninstall hj-reviews@hj-reviews` |
 | Codex 플러그인 | `codex plugin marketplace upgrade hj-reviews`, 이어서 `codex plugin add hj-reviews@hj-reviews` | `codex plugin remove hj-reviews@hj-reviews` |
 | Antigravity 플러그인 | 설치 명령을 다시 실행 | `agy plugin uninstall hj-reviews` |
-| OpenCode 플러그인 | `opencode plugin update github:Hyunjin-Cho/hj-reviews` | `opencode plugin remove github:Hyunjin-Cho/hj-reviews` |
+| OpenCode 플러그인 | OpenCode를 켠 상태에서 `opencode plugin update github:Hyunjin-Cho/hj-reviews` | `opencode plugin remove github:Hyunjin-Cho/hj-reviews` |
 | Skills CLI | `npx skills update hj-review hj-review-ultra` | `npx skills remove hj-review hj-review-ultra` |
 | 직접 복사 | `git pull`, 이어서 `python3 tools/install.py --target claude --write --prune` | `~/.claude/skills`(Codex는 `~/.agents/skills`)에서 두 스킬 폴더 삭제 |
 
@@ -312,7 +312,7 @@ echo 'export HJ_REVIEW_OUTPUT_DIR=~/Reviews' >> ~/.zshrc
 | Claude Code plugin | `claude plugin marketplace update hj-reviews`, then `claude plugin update hj-reviews@hj-reviews` | `claude plugin uninstall hj-reviews@hj-reviews` |
 | Codex plugin | `codex plugin marketplace upgrade hj-reviews`, then `codex plugin add hj-reviews@hj-reviews` | `codex plugin remove hj-reviews@hj-reviews` |
 | Antigravity plugin | Run the install command again | `agy plugin uninstall hj-reviews` |
-| OpenCode plugin | `opencode plugin update github:Hyunjin-Cho/hj-reviews` | `opencode plugin remove github:Hyunjin-Cho/hj-reviews` |
+| OpenCode plugin | `opencode plugin update github:Hyunjin-Cho/hj-reviews` while OpenCode is running | `opencode plugin remove github:Hyunjin-Cho/hj-reviews` |
 | Skills CLI | `npx skills update hj-review hj-review-ultra` | `npx skills remove hj-review hj-review-ultra` |
 | Manual copy | `git pull`, then `python3 tools/install.py --target claude --write --prune` | Delete the two skill folders in `~/.claude/skills` (`~/.agents/skills` for Codex) |
 
@@ -493,7 +493,7 @@ echo 'export HJ_REVIEW_OUTPUT_DIR=~/Reviews' >> ~/.zshrc
 | Claude Code プラグイン | `claude plugin marketplace update hj-reviews`、続けて `claude plugin update hj-reviews@hj-reviews` | `claude plugin uninstall hj-reviews@hj-reviews` |
 | Codex プラグイン | `codex plugin marketplace upgrade hj-reviews`、続けて `codex plugin add hj-reviews@hj-reviews` | `codex plugin remove hj-reviews@hj-reviews` |
 | Antigravity プラグイン | インストールのコマンドをもう一度実行 | `agy plugin uninstall hj-reviews` |
-| OpenCode プラグイン | `opencode plugin update github:Hyunjin-Cho/hj-reviews` | `opencode plugin remove github:Hyunjin-Cho/hj-reviews` |
+| OpenCode プラグイン | OpenCode を起動した状態で `opencode plugin update github:Hyunjin-Cho/hj-reviews` | `opencode plugin remove github:Hyunjin-Cho/hj-reviews` |
 | Skills CLI | `npx skills update hj-review hj-review-ultra` | `npx skills remove hj-review hj-review-ultra` |
 | 手動でコピー | `git pull`、続けて `python3 tools/install.py --target claude --write --prune` | `~/.claude/skills`（Codex は `~/.agents/skills`）にある2つのスキルのフォルダーを削除 |
 
@@ -674,7 +674,7 @@ echo 'export HJ_REVIEW_OUTPUT_DIR=~/Reviews' >> ~/.zshrc
 | Claude Code 插件 | `claude plugin marketplace update hj-reviews`，然后 `claude plugin update hj-reviews@hj-reviews` | `claude plugin uninstall hj-reviews@hj-reviews` |
 | Codex 插件 | `codex plugin marketplace upgrade hj-reviews`，然后 `codex plugin add hj-reviews@hj-reviews` | `codex plugin remove hj-reviews@hj-reviews` |
 | Antigravity 插件 | 再次运行安装命令 | `agy plugin uninstall hj-reviews` |
-| OpenCode 插件 | `opencode plugin update github:Hyunjin-Cho/hj-reviews` | `opencode plugin remove github:Hyunjin-Cho/hj-reviews` |
+| OpenCode 插件 | 在 OpenCode 运行时执行 `opencode plugin update github:Hyunjin-Cho/hj-reviews` | `opencode plugin remove github:Hyunjin-Cho/hj-reviews` |
 | Skills CLI | `npx skills update hj-review hj-review-ultra` | `npx skills remove hj-review hj-review-ultra` |
 | 手动复制 | `git pull`，然后 `python3 tools/install.py --target claude --write --prune` | 删除 `~/.claude/skills`（Codex 为 `~/.agents/skills`）中的两个技能文件夹 |
 
@@ -855,7 +855,7 @@ echo 'export HJ_REVIEW_OUTPUT_DIR=~/Reviews' >> ~/.zshrc
 | Claude Code 外掛 | `claude plugin marketplace update hj-reviews`，接著 `claude plugin update hj-reviews@hj-reviews` | `claude plugin uninstall hj-reviews@hj-reviews` |
 | Codex 外掛 | `codex plugin marketplace upgrade hj-reviews`，接著 `codex plugin add hj-reviews@hj-reviews` | `codex plugin remove hj-reviews@hj-reviews` |
 | Antigravity 外掛 | 再次執行安裝指令 | `agy plugin uninstall hj-reviews` |
-| OpenCode 外掛 | `opencode plugin update github:Hyunjin-Cho/hj-reviews` | `opencode plugin remove github:Hyunjin-Cho/hj-reviews` |
+| OpenCode 外掛 | 在 OpenCode 執行時輸入 `opencode plugin update github:Hyunjin-Cho/hj-reviews` | `opencode plugin remove github:Hyunjin-Cho/hj-reviews` |
 | Skills CLI | `npx skills update hj-review hj-review-ultra` | `npx skills remove hj-review hj-review-ultra` |
 | 手動複製 | `git pull`，接著 `python3 tools/install.py --target claude --write --prune` | 刪除 `~/.claude/skills`（Codex 為 `~/.agents/skills`）中的兩個技能資料夾 |
 
