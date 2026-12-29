@@ -8,6 +8,7 @@ of 81,658 lines "not finished" for ever.
 """
 import argparse
 from collections import Counter
+from functools import partial
 import json
 from pathlib import Path
 import re
@@ -18,8 +19,8 @@ from evidence import evidence_errors
 from feature_map import RISKS
 from ranges import count, covers, missing_ranges, ranges_valid, runs
 from quality import answer_errors, cites_line, settlement_errors, thin, trace_errors
-from record import filled, finding_errors, flow_errors, receipts_by_file
-from review_state import fingerprint, recorded_tests, workdir
+from record import filled, finding_errors, flow_errors, noted, receipts_by_file
+from review_state import fingerprint, lead_receipts, recorded_tests, workdir
 from sizing import CAPS
 from steering import talking_lines
 
@@ -148,10 +149,15 @@ def feature_errors(data):
     return errors
 
 
+def told(snapshot):
+    """Was the review started by v10.7 or later? Then findings need content and the report says what was printed. Older ones keep their rules and wording, so that they still pass."""
+    return bool((snapshot.get('contract') or {}).get('tells_what_happens'))
+
+
 def content_errors(data, snapshot):
     """Findings, features, promises, checks and approval."""
     errors = feature_errors(data)
-    for kind, check in (('findings', finding_errors), ('flows', flow_errors)):
+    for kind, check in (('findings', partial(finding_errors, told=told(snapshot))), ('flows', flow_errors)):
         ids = [owner.get('id') for owner in data[kind] if isinstance(owner, dict)]
         if len(ids) != len(set(ids)) or not all(map(filled, ids)):
             errors.append(f'{kind}: every one needs its own id')
@@ -204,16 +210,16 @@ def proof_errors(data, work, root, entries, contract):
     if any(thin(one.get('because')) or not filled(one.get('settled_at')) for one in data['settled']):
         problems.append('Each settled note needs a source location and a concrete explanation')
     if contract.get('verify_drops'):
-        lead_read = receipts_by_file([work / receipt_name()], entries)
+        lead_read = receipts_by_file(lead_receipts(work, data['mode'] == 'solo'), entries)
         for finding in data['findings']:
             if finding['status'] != 'rejected':
                 continue
-            if data['mode'] == 'solo' or not filled(finding.get('reason')):
-                problems.append('Only the lead of a team can reject a finding with a reason')
+            if not filled(finding.get('reason')):
+                problems.append(f"{finding['id']}: a rejected finding needs a reason")
             elif finding['priority'] in ('P1', 'P2') and not cites_line(finding['reason'], entries, lead_read):
                 problems.append(f"{finding['id']}: drop cites no line printed for the lead")
     counts = Counter(one['worker'] for one in data['settled'])
-    if any(row.get('settled') != counts[row['worker']] for row in data['team']):
+    if any(row.get('settled') != counts[row['worker']] or type(row.get('notes', 0)) is not int or row.get('notes', row['settled']) < row['settled'] for row in data['team']):
         problems.append('Settled notes do not match the reviewer totals')
     for worker in sorted(done):
         path = assignments[worker]
@@ -239,11 +245,13 @@ def proof_errors(data, work, root, entries, contract):
 
 
 def check_data(data, base, expected_root=None):
-    """{errors, warnings, review_status, view, aside}. view holds what the first page of the report tells about the scope."""
+    """{errors, warnings, review_status, unconfirmed, view, aside}. view holds what the first page of the report tells about the scope.
+    unconfirmed: everything was printed, but nobody left a note or a finding. The tools cannot tell clean code from a reader who did not look (2026-12-29)."""
     errors, warnings, view, receipts, aside = [], [], {}, {}, []
 
     def result(status='partial'):
-        return {'errors': errors, 'warnings': warnings, 'review_status': status, 'view': view, 'aside': aside}
+        silent = status == 'complete' and not view['older'] and not data['findings'] and noted(data) == 0
+        return {'errors': errors, 'warnings': warnings, 'review_status': status, 'unconfirmed': silent, 'view': view, 'aside': aside}
     errors += header_errors(data)
     if errors:
         return result()
@@ -264,6 +272,7 @@ def check_data(data, base, expected_root=None):
     for row in valid_receipts(sorted(workdir(base, data).glob('reads*.jsonl')), entries):
         receipts.setdefault(row['file'], []).append([row['start'], row['end']])
     wrong, view = coverage(data, snapshot, receipts, root)
+    view['older'] = not told(snapshot)
     errors += wrong + content_errors(data, snapshot)
     contract = snapshot.get('contract', {})
     work = workdir(base, data)

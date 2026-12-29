@@ -9,6 +9,7 @@ from helpers import SCRIPTS, ReviewCase, documents, excerpt, run
 from _review_common import load_json, skill_config
 from evidence import add_quotes, evidence_errors, to_evidence
 from ranges import covers, merged, missing_ranges
+from record import finding_errors
 from validate_report import check_data
 
 
@@ -184,6 +185,18 @@ class FindingTests(ReviewCase):
         self.refused_finding('next_check', status='needs_check')
         self.refused_finding('at needs at least one place', evidence=[])
         self.refused('own id', findings=[self.finding(), self.finding()])
+
+    def test_a_placeholder_is_no_content(self):
+        """2026-12-29: only empty parts used to be refused, so a critical finding with the reason "TODO" reached the report."""
+        for key in ('title', 'condition', 'impact', 'recommendation', 'why'):
+            for text in ('TODO', 'x', 'N/A', '...', '없음', '確認済み'):
+                self.assertIn(f'f: {key}: write what happens', finding_errors(self.finding(**{key: text}), 'f')[0])
+        for text in ('TODO', 'tbd', '-', 'x'):
+            self.assertIn('f: against: write what happens', finding_errors(self.finding(against=text), 'f')[0])
+            self.assertIn('next_check', finding_errors(self.finding(status='needs_check', next_check=text), 'f')[0])
+        for text in ('none', 'Nothing', '없음', '无', 'なし', 'N/A'):  # often nothing speaks against it, and that is an answer
+            self.assertEqual(finding_errors(self.finding(against=text), 'f'), [], text)
+        self.assertEqual(self.validate(findings=[self.finding(why='TODO')])['errors'], [])  # a report from before that stays valid
 
     def test_the_anchor_catches_a_wrong_line(self):
         plain = excerpt(self.root, 'app.py', 2, 2, self.work)

@@ -1,0 +1,11 @@
+{
+  "name": "hj-reviews",
+  "description": "Code review skills for Claude Code, Codex, Antigravity and OpenCode. OpenCode reads this file, the version is in .claude-plugin/plugin.json",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./hooks/opencode/server.ts",
+    "./tui": "./hooks/opencode/tui.tsx"
+  }
+}

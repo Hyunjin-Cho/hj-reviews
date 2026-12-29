@@ -17,7 +17,7 @@ function engine(on: On, room = true) {
     sent.push(e.text)
     return { text: e.text }
   })
-  on('fs.read', () => ({ value: '{"version": "10.4.0"}' }))
+  on('fs.read', () => ({ value: '{"version": "11.0"}' }))
   on('ui.place', (_, e) => {
     if (!room) throw new Error('no room')
     placed.push(e.id)
@@ -55,7 +55,7 @@ test('it moves in the terminal, then stands still', async ($, on) => {
   const end = painted.length
   await clock.advance(4000)
   expect(painted.length).toBe(end)
-  expect(painted.at(-1)).toBe(cells(scene(SECONDS, false, 98, '10.4')))
+  expect(painted.at(-1)).toBe(cells(scene(SECONDS, false, 98, '11.0')))
   await ui.unmount()
 })
 

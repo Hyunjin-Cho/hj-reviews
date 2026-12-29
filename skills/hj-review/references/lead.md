@@ -1,6 +1,6 @@
 # What the lead is told
 
-> **As of:** 2026-12-27
+> **As of:** 2026-12-29
 > `lead.py` prints these sections one by one, at the moment they are needed. Words in {braces} are filled in. Edit the wording here.
 
 ## scout
@@ -85,9 +85,17 @@ Run the line again. It returns as soon as something changes. Do not end your tur
 
 `stalled` reviewers have written nothing for a long time, or never began. Look at that agent. If it still works, leave it alone. If it is gone, add `--again NAME` to the line and start the new agent it gives you: that one goes on where the other stopped. To finish without it, add `--without NAME --why "..."`. Its share will be named in the report as not reviewed.
 
+## verdicts team
+
+You did not write these findings, so read them as a doubter. Does the source really do what is claimed?
+
+## verdicts alone
+
+You wrote these findings yourself, and nobody else will check them. So do not ask whether they are right: everybody agrees with their own words. Assume that each one is wrong and look for the line that prevents it: a guard, a caller that never passes this value, an order that cannot happen, a comment or test that says it is intended. Keep a finding only when you looked and found no such line.
+
 ## verdicts
 
-You did not write these findings, so read them as a doubter. Does the source really do what is claimed? Use `--show` and `--find`. Reopen uncertain or missing [seen] text with `--expand path:start-end`. For minor findings (P3, last), would anyone notice, and does a comment or test say it is intentional? Write one line per id to `{file}`:
+{who} Use `--show` and `--find`. Reopen uncertain or missing [seen] text with `--expand path:start-end`. For minor findings (P3, last), would anyone notice, and does a comment or test say it is intentional? Write one line per id to `{file}`:
 
     w1-3 keep
     w1-4 keep P3 | the effect is only cosmetic
@@ -128,7 +136,7 @@ In these texts, name a finding by what it is about, not by an id such as w1-3: t
 
 ## done
 
-The report is written and checked against its data. Give the user a short message in their language: a link to `report`, the two or three findings that matter most and what to do first, how much was read and what was not, and the open questions. Do not paste the report into the chat. If `status` is partial, say so and why.{rest}
+The report is written and checked against its data. Give the user a short message in their language: a link to `report`, the two or three findings that matter most and what to do first, how much was read and what was not, and the open questions. Do not paste the report into the chat. If `status` is partial, say so and why. If it is unconfirmed, nobody left a single note or finding: do not call the code free of problems. Say that the record cannot show how closely it was read, and offer a second review.{rest}
 
 ## done rest
 

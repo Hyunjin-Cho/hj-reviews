@@ -41,7 +41,7 @@ class DeskCase(ProjectCase):
         return [json.loads(line) for line in path.read_text(encoding='utf-8').splitlines()] if path.is_file() else []
 
     def finding(self, **extra):
-        return {'title': 't', 'priority': 'P2', 'at': ['a.py:10-12'], 'anchor': 'value_10 = 10', 'condition': 'c', 'impact': 'i', 'recommendation': 'r', 'why': 'path', 'against': 'nothing', **extra}
+        return {'title': 'A draft is lost', 'priority': 'P2', 'at': ['a.py:10-12'], 'anchor': 'value_10 = 10', 'condition': 'The disk is full', 'impact': 'The text is gone', 'recommendation': 'Write first', 'why': 'The state changes before the write', 'against': 'nothing', **extra}
 
 
 class PageTests(DeskCase):

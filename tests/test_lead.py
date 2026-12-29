@@ -55,7 +55,10 @@ class LeadCase(ProjectCase):
         return step()
 
     def finding(self, note, title, at, anchor, priority='P2', **extra):
-        return {'notes': [note], 'title': title, 'priority': priority, 'at': [at], 'anchor': anchor, 'condition': 'c', 'impact': 'i', 'recommendation': 'r', 'why': 'w', 'against': 'a', **extra}
+        return {'notes': [note], 'title': title, 'priority': priority, 'at': [at], 'anchor': anchor, 'condition': 'The card is declined', 'impact': 'The order is lost', 'recommendation': 'Clear the cart last', 'why': 'The error skips the rest', 'against': 'none', **extra}
+
+    def verdicts(self, *lines):
+        (self.work / 'verdicts-01.txt').write_text('\n'.join(lines) + '\n', encoding='utf-8', newline='\n')
 
     def summary(self, **words):
         (self.work / 'summary.json').write_text(json.dumps({'summary': 'Fix the charge first.', 'scope_review': 'Tests were not read.', **words}), encoding='utf-8', newline='\n')
@@ -122,20 +125,72 @@ class AloneTests(LeadCase):
         asked = self.review('lead', ['src/pay.py:6-7 | charge fails after the cart is gone', 'src/save.py:2 | half written file', 'src/cart.py:2 | twice'],
                            [self.finding(1, 'The cart is cleared even if the charge fails', 'src/pay.py:6-7', 'card.charge(amount)'), self.finding(2, 'A full disk leaves half a file', 'src/save.py:2-3', 'open(path, "w")', 'P3')],
                            [{'note': 3, 'settled_at': 'src/cart.py:1', 'because': 'that is what adding means'}], step=self.next, flows=self.flows)
+        for words in ('Assume that each one is wrong', '=== candidate', '[lead-1] P2', '[lead-2] P3', '6\t    card.charge(amount)'):  # nobody else will look at them
+            self.assertIn(words, asked)
+        self.assertNotIn('You did not write these findings', asked)
+        self.verdicts('lead-1 keep')
+        self.assertIn('[lead-2] P3', self.next())  # every one needs a verdict, also a minor one
+        self.verdicts('lead-1 keep', 'lead-2 keep')
+        asked = self.next()
         self.assertIn('P2 lead-1 · The cart is cleared', asked)
-        self.assertNotIn('=== candidate', asked)  # nobody judges their own findings a second time
-        self.assertIn('All 2,120 lines of code in 3 files were read', asked)  # what the report says by itself, so that it is not said twice
+        self.assertIn('Suspicions noted on the way: 3. Problems in this report: 2.', asked)
+        self.assertIn('All 2,120 lines of code in 3 files were printed', asked)  # what the report says by itself, so that it is not said twice
         self.summary()
         end = self.first(self.next())
         self.assertEqual((end['status'], end['accepted'], end['read'], end['counted_only']), ('complete', {'P2': 1, 'P3': 1}, '2,120 of 2,120 lines in 3 files', {'text': 1, 'test': 1}))
         report = Path(end['report']).read_text(encoding='utf-8')
-        for words in ('Fix the charge first.', '`src/pay.py:6-7`', 'without a second opinion', 'tests 1'):
+        for words in ('Fix the charge first.', '`src/pay.py:6-7`', 'Nobody else checked it', 'Suspicions noted on the way: 3', 'tests 1'):
             self.assertIn(words, report)
         self.assertIn('that is what adding means', Path(end['report'].replace('.md', '-evidence.md')).read_text(encoding='utf-8'))
         self.assertEqual(self.first(self.next())['report'], end['report'])  # the same report, not another copy
         self.assertEqual(run('validate_report.py', end['report'], '--root', self.root).returncode, 0)
         self.summary(summary='Changed.')
         self.assertIn('-r02', self.first(self.next())['report'])
+
+
+    def test_an_own_finding_can_be_dropped_with_a_line(self):
+        self.start('alone')
+        self.review('lead', ['src/pay.py:6 | charge twice'], [self.finding(1, 'Double charge', 'src/pay.py:6', 'card.charge(amount)')], step=self.next, flows=self.flows)
+        self.verdicts('lead-1 drop | I no longer believe it')
+        self.assertIn('drop needs the line', self.next())
+        self.verdicts('lead-1 drop | tests/test_cart.py:1 calls it once')  # in the project, but never printed
+        self.assertIn('drop needs the line', self.next())
+        self.verdicts('lead-1 drop | src/pay.py:7 empties the cart, so a second call charges nothing')
+        self.assertIn('summary.json', self.next())
+        self.summary()
+        end = self.first(self.next())
+        self.assertEqual((end['status'], end['accepted']), ('complete', {}))  # there was a suspicion, and a line settled it
+        self.assertIn('Candidates that did not hold', Path(end['report'].replace('.md', '-details.md')).read_text(encoding='utf-8'))
+        self.assertEqual(run('validate_report.py', end['report'], '--root', self.root).returncode, 0)
+        data = load_json(end['data'])
+        data['findings'][0]['reason'] = ''
+        self.assertIn('needs a reason', str(lead.check_data(data, self.out, self.root)['errors']))
+
+    def test_a_review_without_a_note_or_finding_is_not_called_complete(self):
+        self.start('alone')
+        self.assertIn('Suspicions noted on the way: 0. Problems in this report: 0.', self.review('lead', [], [], step=self.next, flows=self.flows))
+        self.summary()
+        out = self.next()
+        end = self.first(out)
+        self.assertEqual(end['status'], 'unconfirmed')
+        self.assertIn('do not call the code free of problems', out)
+        page = Path(end['report']).read_text(encoding='utf-8')
+        self.assertIn('**Needs a second look** · No problems found', page)
+        self.assertIn('cannot tell clean code from code that was not looked at closely', page)
+        for words in ('**Complete', 'Complete means'):
+            self.assertNotIn(words, page)
+        checked = run('validate_report.py', end['report'], '--root', self.root)
+        self.assertEqual((checked.returncode, self.first(checked.stdout)['unconfirmed']), (0, True))
+        data = load_json(end['data'])
+        data['team'][0]['notes'] = 'many'
+        self.assertIn('do not match', str(lead.check_data(data, self.out, self.root)['errors']))
+
+    def test_a_finding_without_content_is_refused(self):
+        self.start('alone')
+        fake = self.finding(1, 'Money is lost', 'src/pay.py:6', 'card.charge(amount)', 'P1', why='TODO', impact='x')
+        said = self.review('lead', ['src/pay.py:6 | charge twice'], [fake], step=self.next, flows=self.flows)
+        self.assertIn('lead finding 1: impact, why: write what happens in a sentence', said)
+        self.assertFalse((self.work / 'worker-lead.json').exists())
 
 
 class TeamTests(LeadCase):
@@ -238,6 +293,8 @@ class TeamTests(LeadCase):
     def test_a_reason_may_name_any_path(self):
         self.put('app/[id]/my page.py', 'x = 1\n' * 9)
         self.start('alone')
+        while 'Every page is out' not in self.next():
+            pass
         judge = lead.Lead(self.draft)
         for text, yes in (('app/[id]/my page.py:3 returns first', True), ('see (src/cart.py:2)', True), ('cart.py:2-3 returns', True), ('app/[id]/my page.py:10', False), ('nothing.py:1', False), ('no place', False)):
             self.assertEqual(judge.cites(text), yes, text)

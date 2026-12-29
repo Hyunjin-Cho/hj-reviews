@@ -1,6 +1,6 @@
 {
   "name": "hj-reviews",
-  "version": "10.6",
+  "version": "10.7",
   "description": "Read-only code review that finds real bugs and proves them with lines of source. hj-review: up to 5 reviewers. hj-review-ultra: up to 20, for large codebases.",
   "author": {
     "name": "Hyunjin-Cho"

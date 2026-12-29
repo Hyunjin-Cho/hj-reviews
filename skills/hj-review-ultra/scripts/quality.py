@@ -10,6 +10,7 @@ from i18n import LANGUAGES, catalog
 from ranges import covers
 from review_state import context_ranges
 
+UNFINISHED = {'todo', 'tbd', 'tbc', 'fixme', 'xxx', 'wip', 'placeholder'}
 TRACE = ('condition', 'result', 'failure', 'recovery', 'boundary', 'tests')
 
 
@@ -33,6 +34,12 @@ def placeholder(value):
 def thin(text):
     value = answer_key(text)
     return len(value) < 3 or value.isdigit() or placeholder(value)
+
+
+def unfinished(text):
+    """A mark left for later, or a single letter. "None" is an answer here, also as one Chinese character: often nothing speaks against a finding."""
+    value = answer_key(text)
+    return not value or value in UNFINISHED or len(value) == 1 and value.isascii()
 
 
 def settlement_errors(notes, worker, work, root, entries, read):
